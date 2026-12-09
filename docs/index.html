@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RongRong (茸茸) — macOS Desktop Companion</title>
+  <meta name="description" content="A lively little Somali cat who strolls, chases your cursor, squirms when lifted, and curls up for naps right on your Mac desktop." />
+  <meta property="og:title" content="RongRong (茸茸) — macOS Desktop Companion" />
+  <meta property="og:description" content="A lively little Somali cat who lives right on your Mac desktop." />
+  <meta property="og:image" content="https://lduffy69.github.io/deskmew/assets/poses-overview.png" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="#">
+      <img src="assets/icon.png" alt="RongRong" />
+      <span>RongRong</span>
+    </a>
+    <button class="theme-btn" id="themeToggle" type="button">Switch Theme</button>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <img class="app-icon" src="assets/icon.png" alt="RongRong App Icon" />
+      <h1>RongRong (茸茸)</h1>
+      <p class="subtitle">A lively little Somali cat who lives right on your Mac desktop.</p>
+
+      <div class="cta-row">
+        <a class="btn-primary" data-download-dmg href="downloads/RongRong-1.57.dmg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download for macOS
+        </a>
+        <a class="btn-secondary" href="#features">See How She Moves ↓</a>
+      </div>
+
+      <p class="meta-note">Version 1.57 · macOS 13+ · 37 MB DMG</p>
+
+      <details class="install-tip">
+        <summary>First time opening an indie macOS app?</summary>
+        <p>
+          Open the downloaded <strong>.dmg</strong> and drag <strong>茸茸</strong> into <strong>Applications</strong>. If macOS shows an unidentified-developer notice on first launch, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> once.
+        </p>
+      </details>
+
+      <div class="lead-card">
+        <strong>RongRong</strong> hangs out quietly above your windows while you work, study, or browse — strolling across your screen, watching you blink by blink, chasing your cursor when you play with her, squirming playfully when picked up, and curling into a warm nap whenever things get quiet. Transparent space around her lets every click pass straight through to what you're doing.
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>At a Glance</h2>
+        <p>Every everyday feline moment — from watchful stillness to full-stride sprints.</p>
+      </div>
+      <div class="overview-frame">
+        <img src="assets/poses-overview.png" alt="RongRong Six Poses Overview" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>What She Can Do</h2>
+        <p>Fluid, natural cat movements designed to feel alive on your desktop.</p>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="demo-stage">
+            <img src="assets/demo-stroll-sit.gif" alt="Stroll and Turn to Sit" loading="lazy" />
+          </div>
+          <div class="demo-body">
+            <h3>Stroll &amp; Sit</h3>
+            <p>Wanders across your screen at a relaxed pace, pauses to turn toward you, sits neatly with her tail wrapped around her paws, blinks, and occasionally grooms herself.</p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-stage">
+            <img src="assets/demo-gallop.gif" alt="Playful Cursor Chase" loading="lazy" />
+          </div>
+          <div class="demo-body">
+            <h3>Playful Chase</h3>
+            <p>Wiggle your mouse near her and she'll immediately lock on and break into a lively, full-stride feline sprint right after your cursor.</p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-stage">
+            <img src="assets/demo-held.gif" alt="Pick Up by the Scruff" loading="lazy" />
+          </div>
+          <div class="demo-body">
+            <h3>Pick Up by the Scruff</h3>
+            <p>Lift her up and carry her anywhere on screen — she flattens her ears, paddles her front paws in mid-air, kicks her back legs, and swings gently under your pointer.</p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-stage">
+            <img src="assets/demo-sleep.gif" alt="Cozy Naps and Breathing" loading="lazy" />
+          </div>
+          <div class="demo-body">
+            <h3>Cozy Naps &amp; Breathing</h3>
+            <p>Leave your mouse still for a few moments (or right-click her) and she settles down, curls up warmly, and sleeps with soft, rhythmic breathing.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>How to Interact</h2>
+        <p>Simple, intuitive gestures — no complex panels or menus getting in the way.</p>
+      </div>
+      <div class="interact-grid">
+        <div class="interact-card">
+          <div class="interact-icon">👋</div>
+          <h3>Click Her</h3>
+          <p>Give RongRong a quick pet and she perks up to say hello.</p>
+        </div>
+        <div class="interact-card">
+          <div class="interact-icon">🐾</div>
+          <h3>Click &amp; Drag</h3>
+          <p>Lift her by the scruff to move her anywhere on screen while she mildly protests.</p>
+        </div>
+        <div class="interact-card">
+          <div class="interact-icon">✨</div>
+          <h3>Wiggle Cursor Nearby</h3>
+          <p>Tease her with a back-and-forth wiggle to spark a playful chase across your desktop.</p>
+        </div>
+        <div class="interact-card">
+          <div class="interact-icon">🌙</div>
+          <h3>Right-Click</h3>
+          <p>Tuck her in for a nap anytime, or right-click again to wake her smoothly.</p>
+        </div>
+        <div class="interact-card">
+          <div class="interact-icon">💤</div>
+          <h3>Quiet Auto-Nap</h3>
+          <p>After 15 seconds of stillness, she curls up on her own and wakes gently when you return.</p>
+        </div>
+        <div class="interact-card">
+          <div class="interact-icon">⌘</div>
+          <h3>Menu Bar Paw</h3>
+          <p>Click the subtle paw icon in your macOS menu bar whenever you'd like to quit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-banner">
+      <h2>Bring RongRong to Your Desktop</h2>
+      <p>Free, lightweight, and always happy to keep you company.</p>
+      <div class="cta-row">
+        <a class="btn-primary" data-download-dmg href="downloads/RongRong-1.57.dmg">
+          Download RongRong 1.57 (.dmg)
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      RongRong (茸茸) · A warm little companion for your Mac
+    </footer>
+  </main>
+
+  <script>
+    // Point this single URL to your GitHub Release / Cloudflare R2 / CDN .dmg link when deploying:
+    const DMG_DOWNLOAD_URL = "https://github.com/lduffy69/deskmew/releases/latest/download/RongRong-1.57.dmg";
+    document.querySelectorAll("[data-download-dmg]").forEach((el) => {
+      el.setAttribute("href", DMG_DOWNLOAD_URL);
+    });
+
+    const root = document.documentElement;
+    const btn = document.getElementById("themeToggle");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyTheme(dark) {
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      btn.textContent = dark ? "☀ Light Mode" : "☾ Dark Mode";
+    }
+
+    applyTheme(prefersDark.matches);
+    btn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") !== "dark");
+    });
+  </script>
+</body>
+</html>
