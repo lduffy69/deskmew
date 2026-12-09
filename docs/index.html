@@ -9,12 +9,16 @@
   <meta property="og:description" content="A lively little Somali cat who lives right on your Mac desktop." />
   <meta property="og:image" content="https://lduffy69.github.io/deskmew/assets/poses-overview.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preload" as="image" href="assets/icon.webp" type="image/webp" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <nav class="topbar">
     <a class="brand" href="#">
-      <img src="assets/icon.png" alt="RongRong" />
+      <picture>
+        <source srcset="assets/icon.webp" type="image/webp" />
+        <img src="assets/icon.png" alt="RongRong" width="28" height="28" decoding="async" />
+      </picture>
       <span>RongRong</span>
     </a>
     <button class="theme-btn" id="themeToggle" type="button">Switch Theme</button>
@@ -22,7 +26,10 @@
 
   <main class="container">
     <header class="hero">
-      <img class="app-icon" src="assets/icon.png" alt="RongRong App Icon" />
+      <picture>
+        <source srcset="assets/icon.webp" type="image/webp" />
+        <img class="app-icon" src="assets/icon.png" alt="RongRong App Icon" width="136" height="136" fetchpriority="high" decoding="async" />
+      </picture>
       <h1>RongRong</h1>
       <p class="subtitle">A lively little Somali cat who lives right on your Mac desktop.</p>
 
@@ -58,7 +65,10 @@
         <p>Every everyday feline moment — from watchful stillness to full-stride sprints.</p>
       </div>
       <div class="overview-frame">
-        <img src="assets/poses-overview.png" alt="RongRong Six Poses Overview" loading="lazy" />
+        <picture>
+          <source srcset="assets/poses-overview.webp" type="image/webp" />
+          <img src="assets/poses-overview.png" alt="RongRong Six Poses Overview" width="1160" height="560" loading="lazy" decoding="async" />
+        </picture>
       </div>
     </section>
 
@@ -70,7 +80,7 @@
       <div class="demo-grid">
         <article class="demo-card">
           <div class="demo-stage">
-            <img src="assets/demo-stroll-sit.gif" alt="Stroll and Turn to Sit" loading="lazy" />
+            <video class="demo-video" data-src="assets/demo-stroll-sit.mp4" poster="assets/demo-stroll-sit-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Stroll and Turn to Sit"></video>
           </div>
           <div class="demo-body">
             <h3>Stroll &amp; Sit</h3>
@@ -80,7 +90,7 @@
 
         <article class="demo-card">
           <div class="demo-stage">
-            <img src="assets/demo-gallop.gif" alt="Playful Cursor Chase" loading="lazy" />
+            <video class="demo-video" data-src="assets/demo-gallop.mp4" poster="assets/demo-gallop-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Playful Cursor Chase"></video>
           </div>
           <div class="demo-body">
             <h3>Playful Chase</h3>
@@ -90,7 +100,7 @@
 
         <article class="demo-card">
           <div class="demo-stage">
-            <img src="assets/demo-held.gif" alt="Pick Up by the Scruff" loading="lazy" />
+            <video class="demo-video" data-src="assets/demo-held.mp4" poster="assets/demo-held-poster.webp" width="352" height="244" loop muted playsinline preload="none" aria-label="Pick Up by the Scruff"></video>
           </div>
           <div class="demo-body">
             <h3>Pick Up by the Scruff</h3>
@@ -100,7 +110,7 @@
 
         <article class="demo-card">
           <div class="demo-stage">
-            <img src="assets/demo-sleep.gif" alt="Cozy Naps and Breathing" loading="lazy" />
+            <video class="demo-video" data-src="assets/demo-sleep.mp4" poster="assets/demo-sleep-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Cozy Naps and Breathing"></video>
           </div>
           <div class="demo-body">
             <h3>Cozy Naps &amp; Breathing</h3>
@@ -165,12 +175,12 @@
   </main>
 
   <script>
-    // Point this single URL to your GitHub Release / Cloudflare R2 / CDN .dmg link when deploying:
     const DMG_DOWNLOAD_URL = "https://github.com/lduffy69/deskmew/releases/latest/download/Mew-RongRong-1.0.dmg";
     document.querySelectorAll("[data-download-dmg]").forEach((el) => {
       el.setAttribute("href", DMG_DOWNLOAD_URL);
     });
 
+    // Theme switcher
     const root = document.documentElement;
     const btn = document.getElementById("themeToggle");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -184,6 +194,35 @@
     btn.addEventListener("click", () => {
       applyTheme(root.getAttribute("data-theme") !== "dark");
     });
+
+    // Lazy-load & viewport-only playback for motion previews (zero bytes fetched until scrolled near)
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const videos = document.querySelectorAll(".demo-video");
+
+    function loadAndPlay(video) {
+      if (!video.src && video.dataset.src) {
+        video.src = video.dataset.src;
+      }
+      if (!reducedMotion) {
+        video.play().catch(() => {});
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            loadAndPlay(video);
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { rootMargin: "240px 0px" });
+      videos.forEach((v) => observer.observe(v));
+    } else {
+      videos.forEach(loadAndPlay);
+    }
   </script>
 </body>
 </html>

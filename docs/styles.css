@@ -243,6 +243,8 @@ h1 {
 /* Sections */
 section {
   margin-top: 60px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
 }
 
 .section-head {
@@ -316,7 +318,8 @@ section {
   overflow: hidden;
 }
 
-.demo-stage img {
+.demo-stage img,
+.demo-stage video {
   width: 100%;
   height: 100%;
   object-fit: contain;
