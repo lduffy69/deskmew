@@ -44,7 +44,12 @@
           </svg>
           Download for macOS
         </a>
-        <a class="btn-secondary" href="#features">See How She Moves ↓</a>
+        <button class="btn-secondary" type="button" data-open-demo>
+          <span class="play-dot" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5" /></svg>
+          </span>
+          Watch 25s Demo
+        </button>
       </div>
 
       <p class="meta-note">Version 1.0 · macOS 13+ · 37 MB DMG</p>
@@ -71,6 +76,12 @@
           <source srcset="assets/poses-overview.webp" type="image/webp" />
           <img src="assets/poses-overview.png" alt="RongRong Six Poses Overview" width="1160" height="560" loading="lazy" decoding="async" />
         </picture>
+        <button class="overview-demo-chip" type="button" data-open-demo>
+          <span class="chip-play" aria-hidden="true">
+            <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5" /></svg>
+          </span>
+          Watch 25s Demo
+        </button>
       </div>
     </section>
 
@@ -176,6 +187,19 @@
     </footer>
   </main>
 
+  <!-- On-demand showcase video lightbox (loads zero video bytes until opened) -->
+  <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mew-RongRong 25-second showcase video">
+    <div class="demo-modal-dialog">
+      <div class="demo-modal-bar">
+        <span>Mew-RongRong · 25s Desktop Showcase</span>
+        <button class="demo-modal-close" id="demoClose" type="button" aria-label="Close video">✕</button>
+      </div>
+      <div class="demo-modal-stage">
+        <video id="showcaseVideo" data-src="assets/showcase.mp4" poster="assets/showcase-poster.webp" width="1280" height="720" controls playsinline preload="none"></video>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DMG_DOWNLOAD_URL = "https://github.com/lduffy69/deskmew/releases/latest/download/Mew-RongRong-1.0.dmg";
     document.querySelectorAll("[data-download-dmg]").forEach((el) => {
@@ -225,6 +249,42 @@
     } else {
       videos.forEach(loadAndPlay);
     }
+
+    // On-demand showcase lightbox modal
+    const modal = document.getElementById("demoModal");
+    const showcaseVideo = document.getElementById("showcaseVideo");
+    const closeBtn = document.getElementById("demoClose");
+
+    function openDemoModal() {
+      if (!showcaseVideo.src && showcaseVideo.dataset.src) {
+        showcaseVideo.src = showcaseVideo.dataset.src;
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      showcaseVideo.currentTime = 0;
+      showcaseVideo.play().catch(() => {});
+      closeBtn.focus();
+    }
+
+    function closeDemoModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      showcaseVideo.pause();
+    }
+
+    document.querySelectorAll("[data-open-demo]").forEach((trigger) => {
+      trigger.addEventListener("click", openDemoModal);
+    });
+    closeBtn.addEventListener("click", closeDemoModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeDemoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDemoModal();
+    });
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0b5542143a048a0aa8d724dd1b1152b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

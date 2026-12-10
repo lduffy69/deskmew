@@ -168,24 +168,39 @@ h1 {
 }
 
 .btn-secondary {
+  appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   background: var(--card);
   color: var(--text);
   text-decoration: none;
+  font-family: inherit;
   font-weight: 500;
   font-size: 15px;
   padding: 12px 22px;
   border-radius: 999px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
   transition: transform 0.18s ease, border-color 0.2s ease;
 }
 
 .btn-secondary:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
+}
+
+.play-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .meta-note {
@@ -266,6 +281,7 @@ section {
 
 /* Overview */
 .overview-frame {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 24px;
@@ -278,6 +294,55 @@ section {
   height: auto;
   display: block;
   border-radius: 16px;
+}
+
+.overview-demo-chip {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 22, 28, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f6f4f0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.overview-demo-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 22, 28, 0.88);
+  border-color: rgba(240, 154, 88, 0.65);
+}
+
+.overview-demo-chip .chip-play {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(240, 154, 88, 0.22);
+  color: #f4a464;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .overview-demo-chip {
+    position: static;
+    margin: 12px auto 2px;
+    display: flex;
+    width: fit-content;
+  }
 }
 
 /* Motion 2x2 Grid */
@@ -419,4 +484,86 @@ footer {
   text-align: center;
   color: var(--muted);
   font-size: 13px;
+}
+
+/* On-demand Showcase Video Lightbox */
+.demo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12, 14, 18, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.demo-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.demo-modal-dialog {
+  width: min(960px, 100%);
+  background: #171920;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-modal.open .demo-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.demo-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e9ecf4;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.demo-modal-close {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f5fa;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.demo-modal-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+
+.demo-modal-stage {
+  background: #0d0f14;
+  aspect-ratio: 16 / 9;
+}
+
+.demo-modal-stage video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
