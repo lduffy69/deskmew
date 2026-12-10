@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://deskmew.pet/" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preload" as="image" href="assets/icon.webp" type="image/webp" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <nav class="topbar">
@@ -21,9 +21,15 @@
         <source srcset="assets/icon.webp" type="image/webp" />
         <img src="assets/icon.png" alt="RongRong" width="28" height="28" decoding="async" />
       </picture>
-      <span>RongRong</span>
+      <span data-i18n="brand">RongRong</span>
     </a>
-    <button class="theme-btn" id="themeToggle" type="button">Switch Theme</button>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langAria">
+        <button class="lang-btn active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Switch Theme</button>
+    </div>
   </nav>
 
   <main class="container">
@@ -32,8 +38,8 @@
         <source srcset="assets/icon.webp" type="image/webp" />
         <img class="app-icon" src="assets/icon.png" alt="RongRong App Icon" width="136" height="136" fetchpriority="high" decoding="async" />
       </picture>
-      <h1>RongRong</h1>
-      <p class="subtitle">A lively little Somali cat who lives right on your Mac desktop.</p>
+      <h1 data-i18n="heroTitle">RongRong</h1>
+      <p class="subtitle" data-i18n="heroSubtitle">A lively little Somali cat who lives right on your Mac desktop.</p>
 
       <div class="cta-row">
         <a class="btn-primary" data-download-dmg href="https://github.com/lduffy69/deskmew/releases/latest/download/Mew-RongRong-1.0.dmg">
@@ -42,34 +48,34 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Download for macOS
+          <span data-i18n="downloadCta">Download for macOS</span>
         </a>
         <button class="btn-secondary" type="button" data-open-demo>
           <span class="play-dot" aria-hidden="true">
             <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5" /></svg>
           </span>
-          Watch 25s Demo
+          <span data-i18n="watchDemo">Watch 25s Demo</span>
         </button>
       </div>
 
-      <p class="meta-note">Version 1.0 · macOS 13+ · 37 MB DMG</p>
+      <p class="meta-note" data-i18n="metaNote">Version 1.0 · macOS 13+ · 37 MB DMG</p>
 
       <details class="install-tip">
-        <summary>First time opening an indie macOS app?</summary>
-        <p>
+        <summary data-i18n="installTipTitle">First time opening an indie macOS app?</summary>
+        <p data-i18n-html="installTipBody">
           Open the downloaded <strong>.dmg</strong> and drag <strong>RongRong</strong> into <strong>Applications</strong>. If macOS shows an unidentified-developer notice on first launch, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> once.
         </p>
       </details>
 
-      <div class="lead-card">
+      <div class="lead-card" data-i18n-html="leadCopy">
         <strong>RongRong</strong> hangs out quietly above your windows while you work, study, or browse — strolling across your screen, watching you blink by blink, chasing your cursor when you play with her, squirming playfully when picked up, and curling into a warm nap whenever things get quiet. Transparent space around her lets every click pass straight through to what you're doing.
       </div>
     </header>
 
     <section>
       <div class="section-head">
-        <h2>At a Glance</h2>
-        <p>Every everyday feline moment — from watchful stillness to full-stride sprints.</p>
+        <h2 data-i18n="glanceTitle">At a Glance</h2>
+        <p data-i18n="glanceSub">Every everyday feline moment — from watchful stillness to full-stride sprints.</p>
       </div>
       <div class="overview-frame">
         <picture>
@@ -80,54 +86,54 @@
           <span class="chip-play" aria-hidden="true">
             <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5" /></svg>
           </span>
-          Watch 25s Demo
+          <span data-i18n="watchDemo">Watch 25s Demo</span>
         </button>
       </div>
     </section>
 
     <section id="features">
       <div class="section-head">
-        <h2>What She Can Do</h2>
-        <p>Fluid, natural cat movements designed to feel alive on your desktop.</p>
+        <h2 data-i18n="featuresTitle">What She Can Do</h2>
+        <p data-i18n="featuresSub">Fluid, natural cat movements designed to feel alive on your desktop.</p>
       </div>
       <div class="demo-grid">
         <article class="demo-card">
           <div class="demo-stage">
-            <video class="demo-video" data-src="assets/demo-stroll-sit.mp4" poster="assets/demo-stroll-sit-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Stroll and Turn to Sit"></video>
+            <video class="demo-video" data-src="assets/demo-stroll-sit.mp4" poster="assets/demo-stroll-sit-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Stroll and Turn to Sit" data-i18n-aria="card1Title"></video>
           </div>
           <div class="demo-body">
-            <h3>Stroll &amp; Sit</h3>
-            <p>Wanders across your screen at a relaxed pace, pauses to turn toward you, sits neatly with her tail wrapped around her paws, blinks, and occasionally grooms herself.</p>
+            <h3 data-i18n="card1Title">Stroll &amp; Sit</h3>
+            <p data-i18n="card1Desc">Wanders across your screen at a relaxed pace, pauses to turn toward you, sits neatly with her tail wrapped around her paws, blinks, and occasionally grooms herself.</p>
           </div>
         </article>
 
         <article class="demo-card">
           <div class="demo-stage">
-            <video class="demo-video" data-src="assets/demo-gallop.mp4" poster="assets/demo-gallop-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Playful Cursor Chase"></video>
+            <video class="demo-video" data-src="assets/demo-gallop.mp4" poster="assets/demo-gallop-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Playful Cursor Chase" data-i18n-aria="card2Title"></video>
           </div>
           <div class="demo-body">
-            <h3>Playful Chase</h3>
-            <p>Wiggle your mouse near her and she'll immediately lock on and break into a lively, full-stride feline sprint right after your cursor.</p>
+            <h3 data-i18n="card2Title">Playful Chase</h3>
+            <p data-i18n="card2Desc">Wiggle your mouse near her and she'll immediately lock on and break into a lively, full-stride feline sprint right after your cursor.</p>
           </div>
         </article>
 
         <article class="demo-card">
           <div class="demo-stage">
-            <video class="demo-video" data-src="assets/demo-held.mp4" poster="assets/demo-held-poster.webp" width="352" height="244" loop muted playsinline preload="none" aria-label="Pick Up by the Scruff"></video>
+            <video class="demo-video" data-src="assets/demo-held.mp4" poster="assets/demo-held-poster.webp" width="352" height="244" loop muted playsinline preload="none" aria-label="Pick Up by the Scruff" data-i18n-aria="card3Title"></video>
           </div>
           <div class="demo-body">
-            <h3>Pick Up by the Scruff</h3>
-            <p>Lift her up and carry her anywhere on screen — she flattens her ears, paddles her front paws in mid-air, kicks her back legs, and swings gently under your pointer.</p>
+            <h3 data-i18n="card3Title">Pick Up by the Scruff</h3>
+            <p data-i18n="card3Desc">Lift her up and carry her anywhere on screen — she flattens her ears, paddles her front paws in mid-air, kicks her back legs, and swings gently under your pointer.</p>
           </div>
         </article>
 
         <article class="demo-card">
           <div class="demo-stage">
-            <video class="demo-video" data-src="assets/demo-sleep.mp4" poster="assets/demo-sleep-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Cozy Naps and Breathing"></video>
+            <video class="demo-video" data-src="assets/demo-sleep.mp4" poster="assets/demo-sleep-poster.webp" width="352" height="208" loop muted playsinline preload="none" aria-label="Cozy Naps and Breathing" data-i18n-aria="card4Title"></video>
           </div>
           <div class="demo-body">
-            <h3>Cozy Naps &amp; Breathing</h3>
-            <p>Leave your mouse still for a few moments (or right-click her) and she settles down, curls up warmly, and sleeps with soft, rhythmic breathing.</p>
+            <h3 data-i18n="card4Title">Cozy Naps &amp; Breathing</h3>
+            <p data-i18n="card4Desc">Leave your mouse still for a few moments (or right-click her) and she settles down, curls up warmly, and sleeps with soft, rhythmic breathing.</p>
           </div>
         </article>
       </div>
@@ -135,71 +141,71 @@
 
     <section>
       <div class="section-head">
-        <h2>How to Interact</h2>
-        <p>Simple, intuitive gestures — no complex panels or menus getting in the way.</p>
+        <h2 data-i18n="interactTitle">How to Interact</h2>
+        <p data-i18n="interactSub">Simple, intuitive gestures — no complex panels or menus getting in the way.</p>
       </div>
       <div class="interact-grid">
         <div class="interact-card">
           <div class="interact-icon">👋</div>
-          <h3>Click Her</h3>
-          <p>Give RongRong a quick pet and she perks up to say hello.</p>
+          <h3 data-i18n="act1Title">Click Her</h3>
+          <p data-i18n="act1Desc">Give RongRong a quick pet and she perks up to say hello.</p>
         </div>
         <div class="interact-card">
           <div class="interact-icon">🐾</div>
-          <h3>Click &amp; Drag</h3>
-          <p>Lift her by the scruff to move her anywhere on screen while she mildly protests.</p>
+          <h3 data-i18n="act2Title">Click &amp; Drag</h3>
+          <p data-i18n="act2Desc">Lift her by the scruff to move her anywhere on screen while she mildly protests.</p>
         </div>
         <div class="interact-card">
           <div class="interact-icon">✨</div>
-          <h3>Wiggle Cursor Nearby</h3>
-          <p>Tease her with a back-and-forth wiggle to spark a playful chase across your desktop.</p>
+          <h3 data-i18n="act3Title">Wiggle Cursor Nearby</h3>
+          <p data-i18n="act3Desc">Tease her with a back-and-forth wiggle to spark a playful chase across your desktop.</p>
         </div>
         <div class="interact-card">
           <div class="interact-icon">🌙</div>
-          <h3>Right-Click</h3>
-          <p>Tuck her in for a nap anytime, or right-click again to wake her smoothly.</p>
+          <h3 data-i18n="act4Title">Right-Click</h3>
+          <p data-i18n="act4Desc">Tuck her in for a nap anytime, or right-click again to wake her smoothly.</p>
         </div>
         <div class="interact-card">
           <div class="interact-icon">💤</div>
-          <h3>Quiet Auto-Nap</h3>
-          <p>After 15 seconds of stillness, she curls up on her own and wakes gently when you return.</p>
+          <h3 data-i18n="act5Title">Quiet Auto-Nap</h3>
+          <p data-i18n="act5Desc">After 15 seconds of stillness, she curls up on her own and wakes gently when you return.</p>
         </div>
         <div class="interact-card">
           <div class="interact-icon">⌘</div>
-          <h3>Menu Bar Paw</h3>
-          <p>Click the subtle paw icon in your macOS menu bar whenever you'd like to quit.</p>
+          <h3 data-i18n="act6Title">Menu Bar Paw</h3>
+          <p data-i18n="act6Desc">Click the subtle paw icon in your macOS menu bar whenever you'd like to quit.</p>
         </div>
       </div>
     </section>
 
     <section class="download-banner">
-      <h2>Bring RongRong to Your Desktop</h2>
-      <p>Free, lightweight, and always happy to keep you company.</p>
+      <h2 data-i18n="bannerTitle">Bring RongRong to Your Desktop</h2>
+      <p data-i18n="bannerSub">Free, lightweight, and always happy to keep you company.</p>
       <div class="cta-row">
         <a class="btn-primary" data-download-dmg href="https://github.com/lduffy69/deskmew/releases/latest/download/Mew-RongRong-1.0.dmg">
-          Download Mew-RongRong 1.0 (.dmg)
+          <span data-i18n="bannerCta">Download Mew-RongRong 1.0 (.dmg)</span>
         </a>
       </div>
     </section>
 
-    <footer>
+    <footer data-i18n="footer">
       RongRong · A warm little companion for your Mac
     </footer>
   </main>
 
   <!-- On-demand showcase video lightbox (loads zero video bytes until opened) -->
-  <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mew-RongRong 25-second showcase video">
+  <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mew-RongRong 25-second showcase video" data-i18n-aria="modalAria">
     <div class="demo-modal-dialog">
       <div class="demo-modal-bar">
-        <span>Mew-RongRong · 25s Desktop Showcase</span>
-        <button class="demo-modal-close" id="demoClose" type="button" aria-label="Close video">✕</button>
+        <span data-i18n="modalTitle">Mew-RongRong · 25s Desktop Showcase</span>
+        <button class="demo-modal-close" id="demoClose" type="button" aria-label="Close video" data-i18n-aria="modalClose">✕</button>
       </div>
       <div class="demo-modal-stage">
         <video id="showcaseVideo" data-src="assets/showcase.mp4?v=3" poster="assets/showcase-poster.webp" width="960" height="540" controls playsinline preload="none"></video>
         <div class="demo-loader" id="demoLoader" aria-live="polite">
           <div class="demo-spinner" aria-hidden="true"></div>
-          <span id="demoLoaderText">Loading video…</span>
-          <button class="demo-retry-btn" id="demoRetry" type="button">Retry</button>
+          <span id="demoLoaderText" data-i18n="loaderLoading">Loading video…</span>
+          <button class="demo-retry-btn" id="demoRetry" type="button" data-i18n="loaderRetry">Retry</button>
         </div>
       </div>
     </div>
@@ -211,19 +217,197 @@
       el.setAttribute("href", DMG_DOWNLOAD_URL);
     });
 
-    // Theme switcher
+    // Bilingual i18n (English & Simplified Chinese)
+    const I18N = {
+      en: {
+        htmlLang: "en",
+        pageTitle: "RongRong — macOS Desktop Companion",
+        pageDesc: "A lively little Somali cat who strolls, chases your cursor, squirms when lifted, and curls up for naps right on your Mac desktop.",
+        brand: "RongRong",
+        langAria: "Language",
+        themeLight: "☀ Light Mode",
+        themeDark: "☾ Dark Mode",
+        heroTitle: "RongRong",
+        heroSubtitle: "A lively little Somali cat who lives right on your Mac desktop.",
+        downloadCta: "Download for macOS",
+        watchDemo: "Watch 25s Demo",
+        metaNote: "Version 1.0 · macOS 13+ · 37 MB DMG",
+        installTipTitle: "First time opening an indie macOS app?",
+        installTipBody: "Open the downloaded <strong>.dmg</strong> and drag <strong>RongRong</strong> into <strong>Applications</strong>. If macOS shows an unidentified-developer notice on first launch, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> once.",
+        leadCopy: "<strong>RongRong</strong> hangs out quietly above your windows while you work, study, or browse — strolling across your screen, watching you blink by blink, chasing your cursor when you play with her, squirming playfully when picked up, and curling into a warm nap whenever things get quiet. Transparent space around her lets every click pass straight through to what you're doing.",
+        glanceTitle: "At a Glance",
+        glanceSub: "Every everyday feline moment — from watchful stillness to full-stride sprints.",
+        featuresTitle: "What She Can Do",
+        featuresSub: "Fluid, natural cat movements designed to feel alive on your desktop.",
+        card1Title: "Stroll & Sit",
+        card1Desc: "Wanders across your screen at a relaxed pace, pauses to turn toward you, sits neatly with her tail wrapped around her paws, blinks, and occasionally grooms herself.",
+        card2Title: "Playful Chase",
+        card2Desc: "Wiggle your mouse near her and she'll immediately lock on and break into a lively, full-stride feline sprint right after your cursor.",
+        card3Title: "Pick Up by the Scruff",
+        card3Desc: "Lift her up and carry her anywhere on screen — she flattens her ears, paddles her front paws in mid-air, kicks her back legs, and swings gently under your pointer.",
+        card4Title: "Cozy Naps & Breathing",
+        card4Desc: "Leave your mouse still for a few moments (or right-click her) and she settles down, curls up warmly, and sleeps with soft, rhythmic breathing.",
+        interactTitle: "How to Interact",
+        interactSub: "Simple, intuitive gestures — no complex panels or menus getting in the way.",
+        act1Title: "Click Her",
+        act1Desc: "Give RongRong a quick pet and she perks up to say hello.",
+        act2Title: "Click & Drag",
+        act2Desc: "Lift her by the scruff to move her anywhere on screen while she mildly protests.",
+        act3Title: "Wiggle Cursor Nearby",
+        act3Desc: "Tease her with a back-and-forth wiggle to spark a playful chase across your desktop.",
+        act4Title: "Right-Click",
+        act4Desc: "Tuck her in for a nap anytime, or right-click again to wake her smoothly.",
+        act5Title: "Quiet Auto-Nap",
+        act5Desc: "After 15 seconds of stillness, she curls up on her own and wakes gently when you return.",
+        act6Title: "Menu Bar Paw",
+        act6Desc: "Click the subtle paw icon in your macOS menu bar whenever you'd like to quit.",
+        bannerTitle: "Bring RongRong to Your Desktop",
+        bannerSub: "Free, lightweight, and always happy to keep you company.",
+        bannerCta: "Download Mew-RongRong 1.0 (.dmg)",
+        footer: "RongRong · A warm little companion for your Mac",
+        modalAria: "Mew-RongRong 25-second showcase video",
+        modalTitle: "Mew-RongRong · 25s Desktop Showcase",
+        modalClose: "Close video",
+        loaderLoading: "Loading video…",
+        loaderBuffering: "Buffering…",
+        loaderError: "Slow network — could not load video.",
+        loaderRetrying: "Retrying…",
+        loaderRetry: "Retry"
+      },
+      zh: {
+        htmlLang: "zh-CN",
+        pageTitle: "茸茸 — macOS 桌面陪伴小猫",
+        pageDesc: "一只住在你 Mac 桌面上的灵动索马里小猫：悠闲散步、追逐光标、拎起后颈微微挣扎、静置时蜷缩安心打盹。",
+        brand: "茸茸",
+        langAria: "切换语言",
+        themeLight: "☀ 浅色模式",
+        themeDark: "☾ 深色模式",
+        heroTitle: "茸茸",
+        heroSubtitle: "一只住在你 Mac 桌面上的灵动小猫。",
+        downloadCta: "下载 macOS 版",
+        watchDemo: "观看 25 秒演示",
+        metaNote: "版本 1.0 · macOS 13+ · 37 MB DMG",
+        installTipTitle: "首次打开独立 macOS 应用？",
+        installTipBody: "打开下载好的 <strong>.dmg</strong>，将 <strong>RongRong</strong> 拖入 <strong>应用程序（Applications）</strong> 即可。如果首次启动时 macOS 提示“无法验证开发者”，请打开 <strong>系统设置 → 隐私与安全性</strong>，点击一次 <strong>仍要打开</strong>。",
+        leadCopy: "<strong>茸茸</strong>安静地陪伴在你的窗口之上——当你工作、学习或浏览网页时，她会悠闲地在屏幕上散步、静静望着你眨眼、随你的鼠标一起追逐玩耍、被拎起后颈时微微挣扎抗议，安静下来便蜷缩成一团安心打盹。她周围的透明区域完全支持点击穿透，丝毫不打扰你的正常操作。",
+        glanceTitle: "一眼心动",
+        glanceSub: "从安静注视到全力奔跑，还原猫咪日常的每一个灵动瞬间。",
+        featuresTitle: "她都会些什么",
+        featuresSub: "如真猫般流畅自然的动态，让你的桌面瞬间鲜活起来。",
+        card1Title: "散步与静坐",
+        card1Desc: "沿着屏幕悠闲漫步，停下脚步转身望向你，把尾巴整齐拢在爪前坐好，轻轻眨眼，偶尔还会低头舔毛。",
+        card2Title: "追逐光标",
+        card2Desc: "在她附近轻轻晃动鼠标，她会立刻锁定目标，迈开灵动的步伐一路飞奔追着你的指针跑。",
+        card3Title: "拎起后颈",
+        card3Desc: "按住即可拎起她放到屏幕任意位置——她会立刻压出飞机耳、前爪空中划动、后腿轻轻蹬踹，随着移动自然摆动。",
+        card4Title: "蜷缩打盹与呼吸",
+        card4Desc: "鼠标静置片刻（或右键点击她），她便会慢慢趴下蜷成一团，伴随细腻轻柔的起伏呼吸进入梦乡。",
+        interactTitle: "如何与她互动",
+        interactSub: "简单直觉的手势交互，没有繁杂面板打扰你的视线。",
+        act1Title: "轻点一下",
+        act1Desc: "轻轻点一下茸茸，她会立刻精神起来向你打招呼。",
+        act2Title: "按住拖动",
+        act2Desc: "拎起她的后颈把她挪到屏幕任意角落，顺便看看她委屈抗议的小模样。",
+        act3Title: "附近晃动光标",
+        act3Desc: "在她身旁来回轻晃鼠标，触发一场充满活力的桌面追逐游戏。",
+        act4Title: "右键点击",
+        act4Desc: "随时哄她趴下小睡，再次右键即可温柔唤醒她。",
+        act5Title: "静置自动入睡",
+        act5Desc: "鼠标静止 15 秒后，她会自己蜷起来打盹，等你回来动一下鼠标便会轻柔醒来。",
+        act6Title: "菜单栏小猫爪",
+        act6Desc: "需要退出时，只需轻点 macOS 顶部菜单栏里的小猫爪图标。",
+        bannerTitle: "把茸茸带到你的桌面",
+        bannerSub: "免费、轻量，随时陪在你身旁。",
+        bannerCta: "下载 Mew-RongRong 1.0 (.dmg)",
+        footer: "茸茸 · 陪伴在你 Mac 桌面上的温暖小猫",
+        modalAria: "茸茸 25 秒桌面实录演示视频",
+        modalTitle: "Mew-RongRong · 25 秒桌面演示",
+        modalClose: "关闭视频",
+        loaderLoading: "正在加载视频…",
+        loaderBuffering: "正在缓冲…",
+        loaderError: "网络较慢，暂时无法加载视频。",
+        loaderRetrying: "正在重试…",
+        loaderRetry: "重试"
+      }
+    };
+
     const root = document.documentElement;
     const btn = document.getElementById("themeToggle");
+    const langButtons = document.querySelectorAll("[data-lang-btn]");
+    const metaDesc = document.querySelector('meta[name="description"]');
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    let currentLang = "en";
+    let loaderKey = "loaderLoading";
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || "";
+    }
+
+    function updateThemeButton() {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      btn.textContent = isDark ? t("themeLight") : t("themeDark");
+    }
 
     function applyTheme(dark) {
       root.setAttribute("data-theme", dark ? "dark" : "light");
-      btn.textContent = dark ? "☀ Light Mode" : "☾ Dark Mode";
+      updateThemeButton();
+    }
+
+    function applyLang(lang, persist = false) {
+      currentLang = lang === "zh" ? "zh" : "en";
+      root.setAttribute("lang", t("htmlLang"));
+      document.title = t("pageTitle");
+      if (metaDesc) metaDesc.setAttribute("content", t("pageDesc"));
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        el.setAttribute("aria-label", t(el.dataset.i18nAria));
+      });
+
+      langButtons.forEach((b) => {
+        const active = b.dataset.langBtn === currentLang;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      updateThemeButton();
+      const loaderTextEl = document.getElementById("demoLoaderText");
+      if (loaderTextEl) loaderTextEl.textContent = t(loaderKey);
+
+      if (persist) {
+        try { localStorage.setItem("deskmew-lang", currentLang); } catch (_) {}
+      }
+    }
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = (params.get("lang") || "").toLowerCase();
+      if (queryLang === "zh" || queryLang === "en") return queryLang;
+      try {
+        const saved = localStorage.getItem("deskmew-lang");
+        if (saved === "zh" || saved === "en") return saved;
+      } catch (_) {}
+      const navLang = (navigator.language || "").toLowerCase();
+      return navLang.startsWith("zh") ? "zh" : "en";
     }
 
     applyTheme(prefersDark.matches);
+    applyLang(detectInitialLang(), false);
+
     btn.addEventListener("click", () => {
       applyTheme(root.getAttribute("data-theme") !== "dark");
+    });
+
+    langButtons.forEach((b) => {
+      b.addEventListener("click", () => {
+        applyLang(b.dataset.langBtn, true);
+      });
     });
 
     // Lazy-load & viewport-only playback for motion previews (zero bytes fetched until scrolled near)
@@ -255,7 +439,7 @@
       videos.forEach(loadAndPlay);
     }
 
-    // On-demand showcase lightbox modal (fast ~1.2 MB streaming + muted autoplay + loading feedback)
+    // On-demand showcase lightbox modal (fast ~1.5 MB streaming + sound autoplay + loading feedback)
     const modal = document.getElementById("demoModal");
     const showcaseVideo = document.getElementById("showcaseVideo");
     const closeBtn = document.getElementById("demoClose");
@@ -264,10 +448,13 @@
     const retryBtn = document.getElementById("demoRetry");
     let modalOpen = false;
 
-    function setLoader(state, text) {
+    function setLoader(state, key) {
       loader.classList.toggle("visible", state !== "hidden");
       loader.classList.toggle("has-error", state === "error");
-      if (text) loaderText.textContent = text;
+      if (key) {
+        loaderKey = key;
+        loaderText.textContent = t(key);
+      }
     }
 
     function ensureVideoSource(forceReload = false) {
@@ -301,13 +488,13 @@
       document.body.style.overflow = "hidden";
 
       if (!showcaseVideo.getAttribute("src")) {
-        setLoader("loading", "Loading video…");
+        setLoader("loading", "loaderLoading");
         ensureVideoSource(false);
       } else if (showcaseVideo.readyState >= 2) {
         setLoader("hidden");
         showcaseVideo.currentTime = 0;
       } else {
-        setLoader("loading", "Loading video…");
+        setLoader("loading", "loaderLoading");
       }
       tryPlayShowcase();
       closeBtn.focus();
@@ -324,7 +511,7 @@
     }
 
     showcaseVideo.addEventListener("waiting", () => {
-      if (modalOpen) setLoader("loading", "Buffering…");
+      if (modalOpen) setLoader("loading", "loaderBuffering");
     });
     showcaseVideo.addEventListener("canplay", () => {
       if (modalOpen) {
@@ -334,11 +521,11 @@
     });
     showcaseVideo.addEventListener("playing", () => setLoader("hidden"));
     showcaseVideo.addEventListener("error", () => {
-      if (modalOpen) setLoader("error", "Slow network — could not load video.");
+      if (modalOpen) setLoader("error", "loaderError");
     });
 
     retryBtn.addEventListener("click", () => {
-      setLoader("loading", "Retrying…");
+      setLoader("loading", "loaderRetrying");
       ensureVideoSource(true);
       tryPlayShowcase();
     });

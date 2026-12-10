@@ -41,7 +41,7 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg);
   background-image: var(--bg-accent);
   background-repeat: no-repeat;
@@ -59,6 +59,46 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text);
+}
+
+.lang-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .brand {
@@ -82,6 +122,7 @@ body {
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--text);
+  font-family: inherit;
   padding: 7px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -94,6 +135,23 @@ body {
 .theme-btn:hover {
   transform: translateY(-1px);
   border-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 16px 16px 0;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .theme-btn {
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
 }
 
 .container {
