@@ -195,7 +195,7 @@
         <button class="demo-modal-close" id="demoClose" type="button" aria-label="Close video">✕</button>
       </div>
       <div class="demo-modal-stage">
-        <video id="showcaseVideo" data-src="assets/showcase.mp4?v=2" poster="assets/showcase-poster.webp" width="960" height="540" muted controls playsinline preload="none"></video>
+        <video id="showcaseVideo" data-src="assets/showcase.mp4?v=3" poster="assets/showcase-poster.webp" width="960" height="540" controls playsinline preload="none"></video>
         <div class="demo-loader" id="demoLoader" aria-live="polite">
           <div class="demo-spinner" aria-hidden="true"></div>
           <span id="demoLoaderText">Loading video…</span>
@@ -282,9 +282,15 @@
 
     function tryPlayShowcase() {
       if (!modalOpen) return;
+      showcaseVideo.muted = false;
       const p = showcaseVideo.play();
       if (p && typeof p.catch === "function") {
-        p.catch(() => {});
+        p.catch(() => {
+          // If slow buffering expired browser autoplay-with-sound gesture, fall back to muted playback cleanly
+          if (!modalOpen) return;
+          showcaseVideo.muted = true;
+          showcaseVideo.play().catch(() => {});
+        });
       }
     }
 
