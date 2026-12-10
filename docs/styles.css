@@ -557,6 +557,7 @@ footer {
 }
 
 .demo-modal-stage {
+  position: relative;
   background: #0d0f14;
   aspect-ratio: 16 / 9;
 }
@@ -566,4 +567,67 @@ footer {
   height: 100%;
   display: block;
   object-fit: contain;
+}
+
+.demo-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(13, 15, 20, 0.52);
+  color: #f3f5fa;
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.demo-loader.visible {
+  opacity: 1;
+}
+
+.demo-loader.has-error {
+  pointer-events: auto;
+  background: rgba(13, 15, 20, 0.78);
+}
+
+.demo-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  border-top-color: #f09a58;
+  animation: demo-spin 0.75s linear infinite;
+}
+
+.demo-loader.has-error .demo-spinner {
+  display: none;
+}
+
+.demo-retry-btn {
+  display: none;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(240, 154, 88, 0.92);
+  color: #18130e;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.demo-loader.has-error .demo-retry-btn {
+  display: inline-block;
+}
+
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

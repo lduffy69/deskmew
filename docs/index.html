@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://deskmew.pet/" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preload" as="image" href="assets/icon.webp" type="image/webp" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <nav class="topbar">
@@ -195,7 +195,12 @@
         <button class="demo-modal-close" id="demoClose" type="button" aria-label="Close video">✕</button>
       </div>
       <div class="demo-modal-stage">
-        <video id="showcaseVideo" data-src="assets/showcase.mp4" poster="assets/showcase-poster.webp" width="1280" height="720" controls playsinline preload="none"></video>
+        <video id="showcaseVideo" data-src="assets/showcase.mp4?v=2" poster="assets/showcase-poster.webp" width="960" height="540" muted controls playsinline preload="none"></video>
+        <div class="demo-loader" id="demoLoader" aria-live="polite">
+          <div class="demo-spinner" aria-hidden="true"></div>
+          <span id="demoLoaderText">Loading video…</span>
+          <button class="demo-retry-btn" id="demoRetry" type="button">Retry</button>
+        </div>
       </div>
     </div>
   </div>
@@ -250,33 +255,97 @@
       videos.forEach(loadAndPlay);
     }
 
-    // On-demand showcase lightbox modal
+    // On-demand showcase lightbox modal (fast ~1.2 MB streaming + muted autoplay + loading feedback)
     const modal = document.getElementById("demoModal");
     const showcaseVideo = document.getElementById("showcaseVideo");
     const closeBtn = document.getElementById("demoClose");
+    const loader = document.getElementById("demoLoader");
+    const loaderText = document.getElementById("demoLoaderText");
+    const retryBtn = document.getElementById("demoRetry");
+    let modalOpen = false;
+
+    function setLoader(state, text) {
+      loader.classList.toggle("visible", state !== "hidden");
+      loader.classList.toggle("has-error", state === "error");
+      if (text) loaderText.textContent = text;
+    }
+
+    function ensureVideoSource(forceReload = false) {
+      const target = showcaseVideo.dataset.src;
+      if (!target) return;
+      if (forceReload || !showcaseVideo.getAttribute("src")) {
+        showcaseVideo.setAttribute("src", target);
+        showcaseVideo.preload = "auto";
+        showcaseVideo.load();
+      }
+    }
+
+    function tryPlayShowcase() {
+      if (!modalOpen) return;
+      const p = showcaseVideo.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    }
 
     function openDemoModal() {
-      if (!showcaseVideo.src && showcaseVideo.dataset.src) {
-        showcaseVideo.src = showcaseVideo.dataset.src;
-      }
+      modalOpen = true;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      showcaseVideo.currentTime = 0;
-      showcaseVideo.play().catch(() => {});
+
+      if (!showcaseVideo.getAttribute("src")) {
+        setLoader("loading", "Loading video…");
+        ensureVideoSource(false);
+      } else if (showcaseVideo.readyState >= 2) {
+        setLoader("hidden");
+        showcaseVideo.currentTime = 0;
+      } else {
+        setLoader("loading", "Loading video…");
+      }
+      tryPlayShowcase();
       closeBtn.focus();
     }
 
     function closeDemoModal() {
-      if (!modal.classList.contains("open")) return;
+      if (!modalOpen) return;
+      modalOpen = false;
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
       showcaseVideo.pause();
+      setLoader("hidden");
     }
+
+    showcaseVideo.addEventListener("waiting", () => {
+      if (modalOpen) setLoader("loading", "Buffering…");
+    });
+    showcaseVideo.addEventListener("canplay", () => {
+      if (modalOpen) {
+        setLoader("hidden");
+        tryPlayShowcase();
+      }
+    });
+    showcaseVideo.addEventListener("playing", () => setLoader("hidden"));
+    showcaseVideo.addEventListener("error", () => {
+      if (modalOpen) setLoader("error", "Slow network — could not load video.");
+    });
+
+    retryBtn.addEventListener("click", () => {
+      setLoader("loading", "Retrying…");
+      ensureVideoSource(true);
+      tryPlayShowcase();
+    });
 
     document.querySelectorAll("[data-open-demo]").forEach((trigger) => {
       trigger.addEventListener("click", openDemoModal);
+      // Warm up metadata quietly on hover so clicking starts even faster
+      trigger.addEventListener("mouseenter", () => {
+        if (!showcaseVideo.getAttribute("src") && showcaseVideo.dataset.src) {
+          showcaseVideo.preload = "metadata";
+          showcaseVideo.setAttribute("src", showcaseVideo.dataset.src);
+        }
+      }, { once: true });
     });
     closeBtn.addEventListener("click", closeDemoModal);
     modal.addEventListener("click", (e) => {
