@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lduffy69.github.io/deskmew/"><strong>Live Showcase Page</strong></a>
+  <a href="https://deskmew.pet"><strong>Live Showcase Page (deskmew.pet)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/lduffy69/deskmew/releases/latest"><strong>Download for macOS (.dmg)</strong></a>
 </p>
