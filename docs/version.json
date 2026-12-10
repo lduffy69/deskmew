@@ -1,0 +1,10 @@
+{
+  "version": "1.58",
+  "build": 58,
+  "downloadUrl": "https://github.com/lduffy69/deskmew/releases/latest/download/Mew-RongRong-1.0.dmg",
+  "releaseUrl": "https://deskmew.pet/",
+  "notes": {
+    "zh": "• 新增轻量更新提醒（发现新版本时展示更新日志与下载入口）\n• 优化拎起后颈挣扎动画与正常体型比例统一\n• 优化右向左走动转身坐下的 60fps 衔接体验",
+    "en": "• Added lightweight update notifications with release notes\n• Unified scruff-lift body proportions and 60 fps struggle loop\n• Refined 60 fps walk-to-sit turn transition"
+  }
+}
