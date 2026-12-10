@@ -1,10 +1,10 @@
 {
-  "version": "1.58",
-  "build": 58,
+  "version": "1.0",
+  "build": 1,
   "downloadUrl": "https://github.com/lduffy69/deskmew/releases/latest/download/Mew-RongRong-1.0.dmg",
   "releaseUrl": "https://deskmew.pet/",
   "notes": {
-    "zh": "• 新增轻量更新提醒（发现新版本时展示更新日志与下载入口）\n• 优化拎起后颈挣扎动画与正常体型比例统一\n• 优化右向左走动转身坐下的 60fps 衔接体验",
-    "en": "• Added lightweight update notifications with release notes\n• Unified scruff-lift body proportions and 60 fps struggle loop\n• Refined 60 fps walk-to-sit turn transition"
+    "zh": "• 茸茸 1.0 正式发布：60fps 丝滑散步、追逐光标奔跑、拎后颈挣扎、蜷缩打盹与呼吸\n• 内置轻量版本更新提醒，后续新版本将自动在菜单栏提示更新内容",
+    "en": "• RongRong 1.0 initial release: silky 60 fps strolling, cursor-chase gallop, scruff-lift struggle, and cozy breathing naps\n• Built-in lightweight update notifications in the menu bar for future releases"
   }
 }
