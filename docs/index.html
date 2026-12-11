@@ -4,22 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RongRong — macOS Desktop Companion</title>
-  <meta name="description" content="Meet RongRong, the Somali cat on your Mac who stalks butterflies, carries a ball of yarn and yawns herself to sleep." />
+  <meta name="description" content="A little Somali cat who lives quietly on your Mac — stalking butterflies, carrying a ball of yarn, peeking from the screen edge, and drifting off to sleep." />
   <meta property="og:title" content="RongRong — macOS Desktop Companion" />
-  <meta property="og:description" content="Meet RongRong, the Somali cat on your Mac who stalks butterflies, carries a ball of yarn and yawns herself to sleep." />
+  <meta property="og:description" content="A little Somali cat who lives quietly on your Mac — stalking butterflies, carrying a ball of yarn, peeking from the screen edge, and drifting off to sleep." />
   <meta property="og:url" content="https://deskmew.pet/" />
   <meta property="og:image" content="https://deskmew.pet/assets/moments-overview.jpg" />
   <link rel="canonical" href="https://deskmew.pet/" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preload" as="image" href="assets/icon.webp" type="image/webp" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <nav class="topbar">
     <a class="brand" href="#">
       <picture>
         <source srcset="assets/icon.webp" type="image/webp" />
-        <img src="assets/icon.png" alt="RongRong" width="28" height="28" decoding="async" />
+        <img src="assets/icon.png" alt="RongRong" width="26" height="26" decoding="async" />
       </picture>
       <span data-i18n="brand">RongRong</span>
     </a>
@@ -27,8 +30,17 @@
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langAria">
         <button class="lang-btn active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
         <button class="lang-btn" type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        <button class="lang-btn" type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
       </div>
-      <button class="theme-btn" id="themeToggle" type="button">Switch Theme</button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme" data-i18n-aria="themeAria">
+        <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg id="themeIconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
     </div>
   </nav>
 
@@ -36,29 +48,35 @@
     <header class="hero">
       <picture>
         <source srcset="assets/icon.webp" type="image/webp" />
-        <img class="app-icon" src="assets/icon.png" alt="RongRong App Icon" width="136" height="136" fetchpriority="high" decoding="async" />
+        <img class="app-icon" src="assets/icon.png" alt="RongRong App Icon" width="112" height="112" fetchpriority="high" decoding="async" />
       </picture>
+
+      <div>
+        <a class="version-pill" href="https://github.com/lduffy69/deskmew/releases/tag/v1.0.1" target="_blank" rel="noopener">
+          <span class="version-dot" aria-hidden="true"></span>
+          <span data-i18n="versionPill">v1.0.1 · macOS 13+</span>
+        </a>
+      </div>
+
       <h1 data-i18n="heroTitle">RongRong</h1>
-      <p class="subtitle" data-i18n="heroSubtitle">A little Somali cat who makes herself at home on your Mac.</p>
+      <p class="subtitle" data-i18n="heroSubtitle">A little Somali cat who keeps quiet company on your Mac.</p>
 
       <div class="cta-row">
         <a class="btn-primary" href="https://github.com/lduffy69/deskmew/releases/latest">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
           <span data-i18n="downloadCta">Download for macOS</span>
         </a>
-        <button class="btn-secondary" type="button" data-open-demo>
+        <button class="btn-secondary" type="button" id="heroWatchBtn">
           <span class="play-dot" aria-hidden="true">
-            <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5" /></svg>
+            <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><polygon points="3,1.5 10.5,6 3,10.5" /></svg>
           </span>
-          <span data-i18n="watchDemo">Watch the 28-second film</span>
+          <span data-i18n="watchFilm">Watch the 30-second film</span>
         </button>
       </div>
-
-      <p class="meta-note">macOS 13+</p>
 
       <details class="install-tip">
         <summary data-i18n="installTipTitle">First time opening an indie macOS app?</summary>
@@ -66,258 +84,310 @@
           Open the downloaded <strong>.dmg</strong> and drag <strong>RongRong</strong> into <strong>Applications</strong>. If macOS shows an unidentified-developer notice on first launch, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> once.
         </p>
       </details>
-
-      <div class="lead-card" data-i18n-html="leadCopy">A butterfly drifts across your window. <strong>RongRong</strong> stops, follows it with her eyes, then springs. Later, while you work, you might catch her washing her face with one paw.</div>
     </header>
 
-    <section>
+    <!-- Centerpiece: Redesigned 30-second v1.0.1 Demo Film -->
+    <section class="film-section" id="film">
       <div class="section-head">
-        <h2 data-i18n="glanceTitle">An afternoon with RongRong</h2>
+        <h2 data-i18n="filmTitle">An afternoon on your Mac</h2>
       </div>
-      <div class="overview-frame">
-        <picture>
-          <source srcset="assets/moments-overview.webp" type="image/webp" />
-          <img src="assets/moments-overview.jpg" alt="RongRong with her yarn ball, peeking over the edge and napping" width="1200" height="396" loading="lazy" decoding="async" />
-        </picture>
-        <button class="overview-demo-chip" type="button" data-open-demo>
-          <span class="chip-play" aria-hidden="true">
-            <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><polygon points="2.5,1.5 10.5,6 2.5,10.5" /></svg>
-          </span>
-          <span data-i18n="watchDemo">Watch the 28-second film</span>
-        </button>
-      </div>
-    </section>
 
-    <section id="features">
-      <div class="section-head">
-        <h2 data-i18n="featuresTitle">Look a little closer</h2>
-      </div>
-      <div class="demo-grid">
-        <article class="demo-card">
-          <div class="demo-stage">
-            <video class="demo-video" data-src="assets/moment-butterfly.mp4" poster="assets/moment-butterfly.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="On the butterfly’s trail" data-i18n-aria="card1Title"></video>
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="card1Title">On the butterfly’s trail</h3>
-            <p data-i18n="card1Desc">Her eyes follow the fluttering wings. She lowers her shoulders, reaches out a paw and springs when the butterfly comes close.</p>
-          </div>
-        </article>
+      <div class="cinema-card">
+        <div class="cinema-stage">
+          <video id="filmVideo" data-src="assets/desktop-moments.mp4?v=3" poster="assets/desktop-moments-poster.webp" width="1280" height="720" playsinline preload="none">
+            <track kind="captions" srclang="en" label="English" src="assets/desktop-moments-en.vtt" />
+            <track kind="captions" srclang="zh" label="中文" src="assets/desktop-moments-zh.vtt" />
+            <track kind="captions" srclang="ja" label="日本語" src="assets/desktop-moments-ja.vtt" />
+          </video>
 
-        <article class="demo-card">
-          <div class="demo-stage">
-            <video class="demo-video" data-src="assets/moment-yarn.mp4" poster="assets/moment-yarn.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="A mouthful of yarn" data-i18n-aria="card2Title"></video>
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="card2Title">A mouthful of yarn</h3>
-            <p data-i18n="card2Desc">She gathers the ball between her front paws, lifts it to her mouth and holds it there before setting it down.</p>
-          </div>
-        </article>
+          <button class="cinema-overlay" id="filmOverlay" type="button" aria-label="Play 30-second film" data-i18n-aria="filmPlayAria">
+            <span class="cinema-play-circle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4.5 20,12 7,19.5" /></svg>
+            </span>
+            <span class="cinema-play-label" data-i18n="filmPlayLabel">Play film · 0:30</span>
+          </button>
 
-        <article class="demo-card">
-          <div class="demo-stage">
-            <video class="demo-video" data-src="assets/moment-peek.mp4" poster="assets/moment-peek.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="Paws on the screen edge" data-i18n-aria="card3Title"></video>
+          <div class="cinema-loader" id="filmLoader" aria-live="polite">
+            <div class="cinema-spinner" aria-hidden="true"></div>
+            <span id="filmLoaderText" data-i18n="loaderLoading">Loading film…</span>
+            <button class="cinema-retry" id="filmRetry" type="button" data-i18n="loaderRetry">Retry</button>
           </div>
-          <div class="demo-body">
-            <h3 data-i18n="card3Title">Paws on the screen edge</h3>
-            <p data-i18n="card3Desc">Watch the bottom of your screen for two ears and a pair of paws. In Peek Mode she can also peer around the right edge or dangle her tail from above.</p>
-          </div>
-        </article>
+        </div>
 
-        <article class="demo-card">
-          <div class="demo-stage">
-            <video class="demo-video" data-src="assets/moment-nap.mp4" poster="assets/moment-nap.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="One yawn before bed" data-i18n-aria="card4Title"></video>
-          </div>
-          <div class="demo-body">
-            <h3 data-i18n="card4Title">One yawn before bed</h3>
-            <p data-i18n="card4Desc">RongRong has four sleeping poses. Here she settles into a loaf, yawns and rests her chin on her paws. Click to watch her slowly stand up again.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <h2 data-i18n="interactTitle">How to Interact</h2>
-      </div>
-      <div class="interact-grid">
-        <div class="interact-card">
-          <div class="interact-icon">👋</div>
-          <h3 data-i18n="act1Title">Click to wake her</h3>
-          <p data-i18n="act1Desc">Click her while she sleeps. Each sleeping pose has its own way back to standing.</p>
-        </div>
-        <div class="interact-card">
-          <div class="interact-icon">🐾</div>
-          <h3 data-i18n="act2Title">Drag to pick her up</h3>
-          <p data-i18n="act2Desc">Start dragging, even during a nap, to lift her straight up. Let go where you want to set her down.</p>
-        </div>
-        <div class="interact-card">
-          <div class="interact-icon">✨</div>
-          <h3 data-i18n="act3Title">Wiggle Cursor Nearby</h3>
-          <p data-i18n="act3Desc">Tease her with a back-and-forth wiggle to spark a playful chase across your desktop.</p>
-        </div>
-        <div class="interact-card">
-          <div class="interact-icon">🦋</div>
-          <h3 data-i18n="act4Title">Release a butterfly</h3>
-          <p data-i18n="act4Desc">Choose “Release a Butterfly” from the paw menu to give her something to hunt.</p>
-        </div>
-        <div class="interact-card">
-          <div class="interact-icon">🧶</div>
-          <h3 data-i18n="act5Title">Choose an activity</h3>
-          <p data-i18n="act5Desc">Open Daily Activities in the paw menu to pick the yarn ball or a grooming routine.</p>
-        </div>
-        <div class="interact-card">
-          <div class="interact-icon">🐈</div>
-          <h3 data-i18n="act6Title">Choose a screen edge</h3>
-          <p data-i18n="act6Desc">Open Peek Mode in the paw menu to choose an edge. Choose Return to Desktop to bring her back.</p>
+        <div class="chapter-bar" role="list" aria-label="Film chapters">
+          <button class="chapter-btn active" type="button" data-seek="0">
+            <span class="chapter-time">0:00</span>
+            <span class="chapter-name" data-i18n="ch1">Butterfly</span>
+          </button>
+          <button class="chapter-btn" type="button" data-seek="6.9">
+            <span class="chapter-time">0:07</span>
+            <span class="chapter-name" data-i18n="ch2">Yarn ball</span>
+          </button>
+          <button class="chapter-btn" type="button" data-seek="13.1">
+            <span class="chapter-time">0:13</span>
+            <span class="chapter-name" data-i18n="ch3">Edge peek</span>
+          </button>
+          <button class="chapter-btn" type="button" data-seek="19.5">
+            <span class="chapter-time">0:19</span>
+            <span class="chapter-name" data-i18n="ch4">Grooming</span>
+          </button>
+          <button class="chapter-btn" type="button" data-seek="22.9">
+            <span class="chapter-time">0:23</span>
+            <span class="chapter-name" data-i18n="ch5">Four naps</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="download-banner">
-      <h2 data-i18n="bannerTitle">Bring RongRong to Your Desktop</h2>
-      <p data-i18n="bannerSub">Free, lightweight, and always happy to keep you company.</p>
+    <!-- Representative v1.0.1 Moments (2x2) -->
+    <section id="moments">
+      <div class="section-head">
+        <h2 data-i18n="momentsTitle">Signature moments</h2>
+        <span class="section-kicker" data-i18n="momentsKicker">New in 1.0.1</span>
+      </div>
+
+      <div class="moments-grid">
+        <article class="moment-card">
+          <div class="moment-stage">
+            <video class="moment-video" data-src="assets/moment-butterfly.mp4" poster="assets/moment-butterfly.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="Butterfly hunt" data-i18n-aria="card1Title"></video>
+          </div>
+          <div class="moment-body">
+            <div class="moment-head">
+              <span class="moment-index">01</span>
+              <h3 data-i18n="card1Title">On the butterfly’s trail</h3>
+            </div>
+            <p data-i18n="card1Desc">She locks onto fluttering wings, lowers her shoulders, reaches out a tentative paw, and springs when it dips close.</p>
+          </div>
+        </article>
+
+        <article class="moment-card">
+          <div class="moment-stage">
+            <video class="moment-video" data-src="assets/moment-yarn.mp4" poster="assets/moment-yarn.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="Yarn ball" data-i18n-aria="card2Title"></video>
+          </div>
+          <div class="moment-body">
+            <div class="moment-head">
+              <span class="moment-index">02</span>
+              <h3 data-i18n="card2Title">A mouthful of yarn</h3>
+            </div>
+            <p data-i18n="card2Desc">She gathers the yarn ball with both front paws, lifts it cleanly into her mouth, holds it proudly, and sets it gently back down.</p>
+          </div>
+        </article>
+
+        <article class="moment-card">
+          <div class="moment-stage">
+            <video class="moment-video" data-src="assets/moment-peek.mp4?v=2" poster="assets/moment-peek.webp?v=2" width="640" height="400" loop muted playsinline preload="none" aria-label="Screen-edge peeking" data-i18n-aria="card3Title"></video>
+          </div>
+          <div class="moment-body">
+            <div class="moment-head">
+              <span class="moment-index">03</span>
+              <h3 data-i18n="card3Title">Quietly at the screen edge</h3>
+            </div>
+            <p data-i18n="card3Desc">In Peek Mode, she stays out of your way — peering over the bottom edge, glancing from the right side, or dangling her tail from above.</p>
+          </div>
+        </article>
+
+        <article class="moment-card">
+          <div class="moment-stage">
+            <video class="moment-video" data-src="assets/moment-nap.mp4" poster="assets/moment-nap.webp" width="640" height="400" loop muted playsinline preload="none" aria-label="Four sleeping poses" data-i18n-aria="card4Title"></video>
+          </div>
+          <div class="moment-body">
+            <div class="moment-head">
+              <span class="moment-index">04</span>
+              <h3 data-i18n="card4Title">Four ways to nap</h3>
+            </div>
+            <p data-i18n="card4Desc">A long yawn before tucking into a loaf, curling up, rolling onto her side, or stretching out — each with calm breathing and its own gentle wake-up.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Restrained Editorial Notes -->
+    <section class="quiet-notes" aria-label="More details">
+      <div class="note-item">
+        <h3 data-i18n="note1Title">Unhurried daily routines</h3>
+        <p data-i18n="note1Desc">Washing her face, grooming her fur, scratching the rug, or lounging quietly — unfolding on her own rhythm while you work.</p>
+      </div>
+      <div class="note-item">
+        <h3 data-i18n="note2Title">Gentle wake-ups &amp; touch</h3>
+        <p data-i18n="note2Desc">Click while she sleeps to watch her slowly rise from that pose, or drag anytime to lift her and set her somewhere new.</p>
+      </div>
+      <div class="note-item">
+        <h3 data-i18n="note3Title">Play whenever you pause</h3>
+        <p data-i18n="note3Desc">Wiggle your cursor nearby to spark a playful sprint across the desk, or open the paw menu to release a butterfly anytime.</p>
+      </div>
+    </section>
+
+    <!-- Closing Download Band -->
+    <section class="closing">
+      <h2 data-i18n="closingTitle">Make a little room on your desk</h2>
+      <p data-i18n="closingSub">Free for macOS 13 and later · Apple Silicon &amp; Intel.</p>
       <div class="cta-row">
         <a class="btn-primary" href="https://github.com/lduffy69/deskmew/releases/latest">
-          <span data-i18n="bannerCta">Download Mew-RongRong (.dmg)</span>
+          <span data-i18n="closingCta">Download RongRong 1.0.1 (.dmg)</span>
         </a>
       </div>
+      <p class="closing-meta">
+        <a href="https://github.com/lduffy69/deskmew/releases/tag/v1.0.1" target="_blank" rel="noopener" data-i18n="releaseNotes">Read v1.0.1 release notes</a>
+      </p>
     </section>
 
     <footer data-i18n="footer">
-      RongRong · A warm little companion for your Mac
+      DeskMew · RongRong — A quiet little Somali cat for your Mac
     </footer>
   </main>
 
-  <!-- On-demand showcase video lightbox (loads zero video bytes until opened) -->
-  <div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="RongRong’s 28-second desktop animation showcase" data-i18n-aria="modalAria">
-    <div class="demo-modal-dialog">
-      <div class="demo-modal-bar">
-        <span data-i18n="modalTitle">An afternoon with RongRong</span>
-        <button class="demo-modal-close" id="demoClose" type="button" aria-label="Close video" data-i18n-aria="modalClose">✕</button>
-      </div>
-      <div class="demo-modal-stage">
-        <video id="showcaseVideo" data-src="assets/desktop-moments.mp4" poster="assets/desktop-moments-poster.webp" width="960" height="540" controls playsinline preload="none">
-          <track kind="captions" srclang="en" label="English" src="assets/desktop-moments-en.vtt" />
-          <track kind="captions" srclang="zh" label="中文" src="assets/desktop-moments-zh.vtt" />
-        </video>
-        <div class="demo-loader" id="demoLoader" aria-live="polite">
-          <div class="demo-spinner" aria-hidden="true"></div>
-          <span id="demoLoaderText" data-i18n="loaderLoading">Loading video…</span>
-          <button class="demo-retry-btn" id="demoRetry" type="button" data-i18n="loaderRetry">Retry</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Bilingual i18n (English & Simplified Chinese)
     const I18N = {
       en: {
         htmlLang: "en",
         pageTitle: "RongRong — macOS Desktop Companion",
-        pageDesc: "Meet RongRong, the Somali cat on your Mac who stalks butterflies, carries a ball of yarn and yawns herself to sleep.",
+        pageDesc: "A little Somali cat who lives quietly on your Mac — stalking butterflies, carrying a ball of yarn, peeking from the screen edge, and drifting off to sleep.",
         brand: "RongRong",
         langAria: "Language",
-        themeLight: "☀ Light Mode",
-        themeDark: "☾ Dark Mode",
+        themeAria: "Toggle color theme",
+        versionPill: "v1.0.1 · macOS 13+",
         heroTitle: "RongRong",
-        heroSubtitle: "A little Somali cat who makes herself at home on your Mac.",
+        heroSubtitle: "A little Somali cat who keeps quiet company on your Mac.",
         downloadCta: "Download for macOS",
-        watchDemo: "Watch the 28-second film",
+        watchFilm: "Watch the 30-second film",
         installTipTitle: "First time opening an indie macOS app?",
         installTipBody: "Open the downloaded <strong>.dmg</strong> and drag <strong>RongRong</strong> into <strong>Applications</strong>. If macOS shows an unidentified-developer notice on first launch, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> once.",
-        leadCopy: "A butterfly drifts across your window. <strong>RongRong</strong> stops, follows it with her eyes, then springs. Later, while you work, you might catch her washing her face with one paw.",
-        glanceTitle: "An afternoon with RongRong",
-        featuresTitle: "Look a little closer",
+        filmTitle: "An afternoon on your Mac",
+        filmPlayAria: "Play 30-second film",
+        filmPlayLabel: "Play film · 0:30",
+        ch1: "Butterfly",
+        ch2: "Yarn ball",
+        ch3: "Edge peek",
+        ch4: "Grooming",
+        ch5: "Four naps",
+        momentsTitle: "Signature moments",
+        momentsKicker: "New in 1.0.1",
         card1Title: "On the butterfly’s trail",
-        card1Desc: "Her eyes follow the fluttering wings. She lowers her shoulders, reaches out a paw and springs when the butterfly comes close.",
+        card1Desc: "She locks onto fluttering wings, lowers her shoulders, reaches out a tentative paw, and springs when it dips close.",
         card2Title: "A mouthful of yarn",
-        card2Desc: "She gathers the ball between her front paws, lifts it to her mouth and holds it there before setting it down.",
-        card3Title: "Paws on the screen edge",
-        card3Desc: "Watch the bottom of your screen for two ears and a pair of paws. In Peek Mode she can also peer around the right edge or dangle her tail from above.",
-        card4Title: "One yawn before bed",
-        card4Desc: "RongRong has four sleeping poses. Here she settles into a loaf, yawns and rests her chin on her paws. Click to watch her slowly stand up again.",
-        interactTitle: "How to Interact",
-        act1Title: "Click to wake her",
-        act1Desc: "Click her while she sleeps. Each sleeping pose has its own way back to standing.",
-        act2Title: "Drag to pick her up",
-        act2Desc: "Start dragging, even during a nap, to lift her straight up. Let go where you want to set her down.",
-        act3Title: "Wiggle Cursor Nearby",
-        act3Desc: "Tease her with a back-and-forth wiggle to spark a playful chase across your desktop.",
-        act4Title: "Release a butterfly",
-        act4Desc: "Choose “Release a Butterfly” from the paw menu to give her something to hunt.",
-        act5Title: "Choose an activity",
-        act5Desc: "Open Daily Activities in the paw menu to pick the yarn ball or a grooming routine.",
-        act6Title: "Choose a screen edge",
-        act6Desc: "Open Peek Mode in the paw menu to choose an edge. Choose Return to Desktop to bring her back.",
-        bannerTitle: "Bring RongRong to Your Desktop",
-        bannerSub: "Free, lightweight, and always happy to keep you company.",
-        bannerCta: "Download Mew-RongRong (.dmg)",
-        footer: "RongRong · A warm little companion for your Mac",
-        modalAria: "RongRong’s 28-second desktop animation showcase",
-        modalTitle: "An afternoon with RongRong",
-        modalClose: "Close video",
-        loaderLoading: "Loading video…",
+        card2Desc: "She gathers the yarn ball with both front paws, lifts it cleanly into her mouth, holds it proudly, and sets it gently back down.",
+        card3Title: "Quietly at the screen edge",
+        card3Desc: "In Peek Mode, she stays out of your way — peering over the bottom edge, glancing from the right side, or dangling her tail from above.",
+        card4Title: "Four ways to nap",
+        card4Desc: "A long yawn before tucking into a loaf, curling up, rolling onto her side, or stretching out — each with calm breathing and its own gentle wake-up.",
+        note1Title: "Unhurried daily routines",
+        note1Desc: "Washing her face, grooming her fur, scratching the rug, or lounging quietly — unfolding on her own rhythm while you work.",
+        note2Title: "Gentle wake-ups & touch",
+        note2Desc: "Click while she sleeps to watch her slowly rise from that pose, or drag anytime to lift her and set her somewhere new.",
+        note3Title: "Play whenever you pause",
+        note3Desc: "Wiggle your cursor nearby to spark a playful sprint across the desk, or open the paw menu to release a butterfly anytime.",
+        closingTitle: "Make a little room on your desk",
+        closingSub: "Free for macOS 13 and later · Apple Silicon & Intel.",
+        closingCta: "Download RongRong 1.0.1 (.dmg)",
+        releaseNotes: "Read v1.0.1 release notes",
+        footer: "DeskMew · RongRong — A quiet little Somali cat for your Mac",
+        loaderLoading: "Loading film…",
         loaderBuffering: "Buffering…",
-        loaderError: "Slow network — could not load video.",
-        loaderRetrying: "Retrying…",
+        loaderError: "Could not load the film right now.",
         loaderRetry: "Retry"
       },
       zh: {
         htmlLang: "zh-CN",
         pageTitle: "茸茸 — macOS 桌面陪伴小猫",
-        pageDesc: "认识住在 Mac 桌面上的索马里猫茸茸。看她扑蝴蝶、叼毛球，玩累了打个哈欠，枕着爪子睡着。",
+        pageDesc: "一只安静住在你 Mac 桌面上的索马里猫。追蝴蝶、捧毛球、从屏幕边缘探头张望，困了就打个哈欠慢慢睡着。",
         brand: "茸茸",
         langAria: "切换语言",
-        themeLight: "☀ 浅色模式",
-        themeDark: "☾ 深色模式",
+        themeAria: "切换浅色或深色外观",
+        versionPill: "v1.0.1 · macOS 13+",
         heroTitle: "茸茸",
-        heroSubtitle: "一只把你的 Mac 桌面当成家的索马里猫。",
+        heroSubtitle: "一只把你的 Mac 桌面当成家的索马里小猫。",
         downloadCta: "下载 macOS 版",
-        watchDemo: "看 28 秒短片",
+        watchFilm: "看 30 秒短片",
         installTipTitle: "首次打开独立 macOS 应用？",
-        installTipBody: "打开下载好的 <strong>.dmg</strong>，将 <strong>RongRong</strong> 拖入 <strong>应用程序（Applications）</strong> 即可。如果首次启动时 macOS 提示“无法验证开发者”，请打开 <strong>系统设置 → 隐私与安全性</strong>，点击一次 <strong>仍要打开</strong>。",
-        leadCopy: "一只蝴蝶飞过窗口，<strong>茸茸</strong>停下脚步，目光跟过去，忽然纵身一扑。等你忙完再看她，她可能正坐在桌面上，舔舔爪子，抹一把脸。",
-        glanceTitle: "和茸茸待一会儿",
-        featuresTitle: "看看她的小动作",
+        installTipBody: "打开下载好的 <strong>.dmg</strong>，将 <strong>RongRong</strong> 拖入 <strong>应用程序（Applications）</strong> 即可。如果首次启动时 macOS 提示“无法验证开发者”，请前往 <strong>系统设置 → 隐私与安全性</strong>，点击一次 <strong>仍要打开</strong>。",
+        filmTitle: "桌面上的一个午后",
+        filmPlayAria: "播放 30 秒短片",
+        filmPlayLabel: "播放短片 · 0:30",
+        ch1: "追蝴蝶",
+        ch2: "叼毛球",
+        ch3: "边缘偷看",
+        ch4: "舔爪洗脸",
+        ch5: "四种睡姿",
+        momentsTitle: "属于她的小时刻",
+        momentsKicker: "1.0.1 新增",
         card1Title: "盯梢一只蝴蝶",
-        card1Desc: "蝴蝶忽高忽低，她的目光也跟着转。先压低身子伸爪试探，等蝴蝶靠近，才扑过去。",
-        card2Title: "叼走一团毛线",
-        card2Desc: "一团毛线滚到爪边，她用两只前爪捧起来，叼在嘴里待一会儿，再轻轻放下。",
-        card3Title: "从屏幕边上偷看",
-        card3Desc: "屏幕底边先冒出两只耳朵，接着一双爪子扒上来。换个窥探动作，她也会从右侧歪头偷看，或从顶边垂下尾巴。",
-        card4Title: "打个哈欠再睡",
-        card4Desc: "茸茸有四种睡姿。这里她收起爪子趴好，打个哈欠，把下巴搁下来。轻点一下，就能看她从这个姿势慢慢起身。",
-        interactTitle: "如何与她互动",
-        act1Title: "轻点叫醒",
-        act1Desc: "轻点睡着的茸茸，她会从当前睡姿慢慢爬起来。",
-        act2Title: "拖动拎起",
-        act2Desc: "即使她正在睡觉，按住拖动也能直接拎起。把她挪到喜欢的位置再松手。",
-        act3Title: "附近晃动光标",
-        act3Desc: "在她身旁来回轻晃鼠标，触发一场充满活力的桌面追逐游戏。",
-        act4Title: "放一只蝴蝶",
-        act4Desc: "打开菜单栏的猫爪，点「放一只小虫子」，让茸茸去追蝴蝶。",
-        act5Title: "点播日常动作",
-        act5Desc: "在猫爪菜单的「日常动作」里选「捡毛球」或「舔爪洗脸」，就能看到对应的动作。",
-        act6Title: "换个角落偷看",
-        act6Desc: "在猫爪菜单的「窥探模式」里选择屏幕边缘，点「回到桌面」就能叫她回来。",
-        bannerTitle: "把茸茸带到你的桌面",
-        bannerSub: "免费、轻量，随时陪在你身旁。",
-        bannerCta: "下载 Mew-RongRong (.dmg)",
-        footer: "茸茸 · 陪伴在你 Mac 桌面上的温暖小猫",
-        modalAria: "茸茸 28 秒桌面动作短片",
-        modalTitle: "和茸茸待一会儿",
-        modalClose: "关闭视频",
-        loaderLoading: "正在加载视频…",
+        card1Desc: "目光跟着忽高忽低的蝶影流转，先压低身子伸爪试探，等飞近了才纵身一扑。",
+        card2Title: "捧起一团毛球",
+        card2Desc: "双前爪合拢捧起毛线球，稳稳叼在嘴里停留片刻，再低头轻轻放回桌面。",
+        card3Title: "在屏幕边上陪你",
+        card3Desc: "开启窥探模式，她会退到视线之外——从底边探出耳朵、在右侧歪头张望，或从顶边垂下尾巴轻轻摇晃。",
+        card4Title: "四种睡姿与呼吸",
+        card4Desc: "入睡前先打个长长的哈欠，再揣手、蜷卧、侧躺或伸展睡去，起伏均匀，叫醒时会顺着原姿势慢慢起身。",
+        note1Title: "不紧不慢的日常",
+        note1Desc: "舔爪洗脸、理毛、磨爪子或安静趴卧，都会在你专注工作时按自己的节奏自然发生。",
+        note2Title: "轻柔的回应",
+        note2Desc: "睡着时轻点会顺着当前睡姿缓缓爬起；任何时候拖动，都能顺手把她拎起来放到别处。",
+        note3Title: "随手逗她玩",
+        note3Desc: "在身旁轻轻晃动光标，就能引她满桌奔跑；也可以从菜单栏猫爪随时放一只蝴蝶，或唤她回来。",
+        closingTitle: "在桌角留出一点地方",
+        closingSub: "免费 · 支持 macOS 13 及以上的 Apple Silicon 与 Intel Mac。",
+        closingCta: "下载 茸茸 1.0.1 (.dmg)",
+        releaseNotes: "查看 v1.0.1 更新说明",
+        footer: "DeskMew · 茸茸 — 安静陪在 Mac 桌面上的索马里小猫",
+        loaderLoading: "正在加载短片…",
         loaderBuffering: "正在缓冲…",
-        loaderError: "网络较慢，暂时无法加载视频。",
-        loaderRetrying: "正在重试…",
+        loaderError: "网络较慢，暂时无法加载短片。",
         loaderRetry: "重试"
+      },
+      ja: {
+        htmlLang: "ja",
+        pageTitle: "RongRong（ロンロン）— macOS デスクトップの小さな相棒",
+        pageDesc: "Macの机のうえで気ままに暮らすソマリ猫。蝶を追いかけ、毛糸玉をくわえ、画面の端からそっと覗き、あくびをして眠りにつきます。",
+        brand: "RongRong",
+        langAria: "言語を切り替え",
+        themeAria: "テーマを切り替え",
+        versionPill: "v1.0.1 · macOS 13+",
+        heroTitle: "RongRong",
+        heroSubtitle: "Macの机のうえで、静かに寄り添う小さなソマリ猫。",
+        downloadCta: "macOS版をダウンロード",
+        watchFilm: "30秒のショートフィルムを見る",
+        installTipTitle: "個人開発のmacOSアプリを初めて開くときは",
+        installTipBody: "ダウンロードした <strong>.dmg</strong> を開き、<strong>RongRong</strong> を <strong>アプリケーション</strong> へ入れてください。初回起動時に確認メッセージが出た場合は、<strong>システム設定 → プライバシーとセキュリティ</strong> から一度だけ <strong>このまま開く</strong> を選びます。",
+        filmTitle: "Macのうえの、静かな午後",
+        filmPlayAria: "30秒のショートフィルムを再生",
+        filmPlayLabel: "再生する · 0:30",
+        ch1: "蝶を追う",
+        ch2: "毛糸玉",
+        ch3: "端からのぞく",
+        ch4: "毛づくろい",
+        ch5: "四つの眠り",
+        momentsTitle: "ちいさなしぐさ",
+        momentsKicker: "1.0.1 の新機能",
+        card1Title: "蝶を追いかけて",
+        card1Desc: "ひらひら舞う羽を目で追い、肩を落として前足を伸ばし、近づいた瞬間に軽やかに跳びかかります。",
+        card2Title: "毛糸玉をくわえて",
+        card2Desc: "両方の前足で毛糸玉をすくい上げ、口にくわえてしばらく佇んだあと、そっと机に戻します。",
+        card3Title: "画面の端から、そっと",
+        card3Desc: "作業の邪魔をしないピークモード。下端から耳と前足をのぞかせたり、右端から顔を傾げたり、上からしっぽを揺らしたり。",
+        card4Title: "四つの眠り方",
+        card4Desc: "長いあくびのあとに、香箱座り、丸まり、横向き、伸びのびと四つの寝姿へ。穏やかな呼吸のまま眠り、起こすとその姿勢からゆっくり立ち上がります。",
+        note1Title: "気ままな日課",
+        note1Desc: "顔を洗ったり、毛づくろいをしたり、爪をといたり。作業の片隅で、彼女なりのペースで過ごしています。",
+        note2Title: "やさしい手ざわり",
+        note2Desc: "眠っているときにクリックするとゆっくり目を覚まし、そのままドラッグすれば好きな場所へひょいと運べます。",
+        note3Title: "ふと手を止めたら",
+        note3Desc: "近くでカーソルを揺らせばデスクトップを駆け回り、メニューバーの肉球からいつでも蝶を放したり、呼び戻したりできます。",
+        closingTitle: "デスクトップの片隅に、ちいさな居場所を",
+        closingSub: "無料 · macOS 13 以降（Apple Silicon / Intel 対応）",
+        closingCta: "RongRong 1.0.1 をダウンロード (.dmg)",
+        releaseNotes: "v1.0.1 リリースノートを見る",
+        footer: "DeskMew · RongRong — Macのデスクトップで暮らすソマリ猫",
+        loaderLoading: "読み込み中…",
+        loaderBuffering: "バッファリング中…",
+        loaderError: "動画を読み込めませんでした。",
+        loaderRetry: "再試行"
       }
     };
 
     const root = document.documentElement;
-    const btn = document.getElementById("themeToggle");
+    const themeBtn = document.getElementById("themeToggle");
+    const sunIcon = document.getElementById("themeIconSun");
+    const moonIcon = document.getElementById("themeIconMoon");
     const langButtons = document.querySelectorAll("[data-lang-btn]");
     const metaDesc = document.querySelector('meta[name="description"]');
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -329,18 +399,30 @@
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || "";
     }
 
-    function updateThemeButton() {
-      const isDark = root.getAttribute("data-theme") === "dark";
-      btn.textContent = isDark ? t("themeLight") : t("themeDark");
-    }
-
     function applyTheme(dark) {
       root.setAttribute("data-theme", dark ? "dark" : "light");
-      updateThemeButton();
+      sunIcon.style.display = dark ? "block" : "none";
+      moonIcon.style.display = dark ? "none" : "block";
+    }
+
+    const filmVideo = document.getElementById("filmVideo");
+    const filmOverlay = document.getElementById("filmOverlay");
+    const filmLoader = document.getElementById("filmLoader");
+    const filmLoaderText = document.getElementById("filmLoaderText");
+    const filmRetry = document.getElementById("filmRetry");
+    const chapterBtns = document.querySelectorAll(".chapter-btn");
+    const heroWatchBtn = document.getElementById("heroWatchBtn");
+
+    function syncCaptions() {
+      if (!filmVideo || !filmVideo.textTracks) return;
+      for (let i = 0; i < filmVideo.textTracks.length; i++) {
+        const track = filmVideo.textTracks[i];
+        track.mode = track.language === currentLang ? "showing" : "disabled";
+      }
     }
 
     function applyLang(lang, persist = false) {
-      currentLang = lang === "zh" ? "zh" : "en";
+      currentLang = I18N[lang] ? lang : "en";
       root.setAttribute("lang", t("htmlLang"));
       document.title = t("pageTitle");
       if (metaDesc) metaDesc.setAttribute("content", t("pageDesc"));
@@ -361,9 +443,8 @@
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
-      updateThemeButton();
-      const loaderTextEl = document.getElementById("demoLoaderText");
-      if (loaderTextEl) loaderTextEl.textContent = t(loaderKey);
+      if (filmLoaderText) filmLoaderText.textContent = t(loaderKey);
+      syncCaptions();
 
       if (persist) {
         try { localStorage.setItem("deskmew-lang", currentLang); } catch (_) {}
@@ -372,34 +453,126 @@
 
     function detectInitialLang() {
       const params = new URLSearchParams(window.location.search);
-      const queryLang = (params.get("lang") || "").toLowerCase();
-      if (queryLang === "zh" || queryLang === "en") return queryLang;
+      const q = (params.get("lang") || "").toLowerCase();
+      if (q === "zh" || q === "ja" || q === "en") return q;
       try {
         const saved = localStorage.getItem("deskmew-lang");
-        if (saved === "zh" || saved === "en") return saved;
+        if (saved === "zh" || saved === "ja" || saved === "en") return saved;
       } catch (_) {}
-      const navLang = (navigator.language || "").toLowerCase();
-      return navLang.startsWith("zh") ? "zh" : "en";
+      const nav = (navigator.language || "").toLowerCase();
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("zh")) return "zh";
+      return "en";
     }
 
     applyTheme(prefersDark.matches);
     applyLang(detectInitialLang(), false);
 
-    btn.addEventListener("click", () => {
+    themeBtn.addEventListener("click", () => {
       applyTheme(root.getAttribute("data-theme") !== "dark");
     });
 
     langButtons.forEach((b) => {
-      b.addEventListener("click", () => {
-        applyLang(b.dataset.langBtn, true);
+      b.addEventListener("click", () => applyLang(b.dataset.langBtn, true));
+    });
+
+    // Inline Cinema Player (zero bytes loaded until interaction)
+    let filmStarted = false;
+    let pendingSeek = null;
+
+    function setLoader(state, key) {
+      filmLoader.classList.toggle("visible", state !== "hidden");
+      filmLoader.classList.toggle("has-error", state === "error");
+      if (key) {
+        loaderKey = key;
+        filmLoaderText.textContent = t(key);
+      }
+    }
+
+    function startFilm(seekSeconds = null) {
+      filmStarted = true;
+      filmOverlay.classList.add("hidden");
+      filmVideo.controls = true;
+
+      if (!filmVideo.getAttribute("src")) {
+        setLoader("loading", "loaderLoading");
+        pendingSeek = seekSeconds;
+        filmVideo.setAttribute("src", filmVideo.dataset.src);
+        filmVideo.preload = "auto";
+        filmVideo.load();
+      } else if (seekSeconds !== null) {
+        filmVideo.currentTime = seekSeconds;
+      }
+
+      syncCaptions();
+      filmVideo.muted = false;
+      const p = filmVideo.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          filmVideo.muted = true;
+          filmVideo.play().catch(() => {});
+        });
+      }
+    }
+
+    filmOverlay.addEventListener("click", () => startFilm(null));
+    filmOverlay.addEventListener("mouseenter", () => {
+      if (!filmVideo.getAttribute("src") && filmVideo.dataset.src) {
+        filmVideo.preload = "metadata";
+        filmVideo.setAttribute("src", filmVideo.dataset.src);
+      }
+    }, { once: true });
+
+    heroWatchBtn.addEventListener("click", () => {
+      document.getElementById("film").scrollIntoView({ behavior: "smooth", block: "center" });
+      startFilm(0);
+    });
+
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = parseFloat(btn.dataset.seek || "0");
+        startFilm(sec);
       });
     });
 
-    // Lazy-load & viewport-only playback for motion previews (zero bytes fetched until scrolled near)
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const videos = document.querySelectorAll(".demo-video");
+    const chapterStarts = [0, 6.8, 13.0, 19.4, 22.8];
+    filmVideo.addEventListener("timeupdate", () => {
+      const ct = filmVideo.currentTime;
+      let activeIdx = 0;
+      for (let i = chapterStarts.length - 1; i >= 0; i--) {
+        if (ct >= chapterStarts[i] - 0.1) { activeIdx = i; break; }
+      }
+      chapterBtns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+    });
 
-    function loadAndPlay(video) {
+    filmVideo.addEventListener("loadedmetadata", () => {
+      syncCaptions();
+      if (pendingSeek !== null) {
+        filmVideo.currentTime = pendingSeek;
+        pendingSeek = null;
+      }
+    });
+    filmVideo.addEventListener("waiting", () => { if (filmStarted) setLoader("loading", "loaderBuffering"); });
+    filmVideo.addEventListener("canplay", () => setLoader("hidden"));
+    filmVideo.addEventListener("playing", () => { setLoader("hidden"); syncCaptions(); });
+    filmVideo.addEventListener("ended", () => {
+      filmOverlay.classList.remove("hidden");
+    });
+    filmVideo.addEventListener("error", () => {
+      if (filmStarted) setLoader("error", "loaderError");
+    });
+    filmRetry.addEventListener("click", () => {
+      setLoader("loading", "loaderLoading");
+      filmVideo.setAttribute("src", filmVideo.dataset.src);
+      filmVideo.load();
+      filmVideo.play().catch(() => {});
+    });
+
+    // Lazy viewport-only playback for the 4 signature moment previews
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const momentVideos = document.querySelectorAll(".moment-video");
+
+    function loadMoment(video) {
       if (!video.src && video.dataset.src) {
         video.src = video.dataset.src;
       }
@@ -411,127 +584,18 @@
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          const video = entry.target;
+          const v = entry.target;
           if (entry.isIntersecting) {
-            loadAndPlay(video);
-          } else if (!video.paused) {
-            video.pause();
+            loadMoment(v);
+          } else if (!v.paused) {
+            v.pause();
           }
         });
-      }, { rootMargin: "240px 0px" });
-      videos.forEach((v) => observer.observe(v));
+      }, { rootMargin: "220px 0px" });
+      momentVideos.forEach((v) => observer.observe(v));
     } else {
-      videos.forEach(loadAndPlay);
+      momentVideos.forEach(loadMoment);
     }
-
-    // On-demand showcase lightbox modal
-    const modal = document.getElementById("demoModal");
-    const showcaseVideo = document.getElementById("showcaseVideo");
-    const closeBtn = document.getElementById("demoClose");
-    const loader = document.getElementById("demoLoader");
-    const loaderText = document.getElementById("demoLoaderText");
-    const retryBtn = document.getElementById("demoRetry");
-    let modalOpen = false;
-
-    function setLoader(state, key) {
-      loader.classList.toggle("visible", state !== "hidden");
-      loader.classList.toggle("has-error", state === "error");
-      if (key) {
-        loaderKey = key;
-        loaderText.textContent = t(key);
-      }
-    }
-
-    function ensureVideoSource(forceReload = false) {
-      const target = showcaseVideo.dataset.src;
-      if (!target) return;
-      if (forceReload || !showcaseVideo.getAttribute("src")) {
-        showcaseVideo.setAttribute("src", target);
-        showcaseVideo.preload = "auto";
-        showcaseVideo.load();
-      }
-    }
-
-    function tryPlayShowcase() {
-      if (!modalOpen) return;
-      showcaseVideo.muted = false;
-      const p = showcaseVideo.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          // If slow buffering expired browser autoplay-with-sound gesture, fall back to muted playback cleanly
-          if (!modalOpen) return;
-          showcaseVideo.muted = true;
-          showcaseVideo.play().catch(() => {});
-        });
-      }
-    }
-
-    function openDemoModal() {
-      modalOpen = true;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-
-      if (!showcaseVideo.getAttribute("src")) {
-        setLoader("loading", "loaderLoading");
-        ensureVideoSource(false);
-      } else if (showcaseVideo.readyState >= 2) {
-        setLoader("hidden");
-        showcaseVideo.currentTime = 0;
-      } else {
-        setLoader("loading", "loaderLoading");
-      }
-      tryPlayShowcase();
-      closeBtn.focus();
-    }
-
-    function closeDemoModal() {
-      if (!modalOpen) return;
-      modalOpen = false;
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      showcaseVideo.pause();
-      setLoader("hidden");
-    }
-
-    showcaseVideo.addEventListener("waiting", () => {
-      if (modalOpen) setLoader("loading", "loaderBuffering");
-    });
-    showcaseVideo.addEventListener("canplay", () => {
-      if (modalOpen) {
-        setLoader("hidden");
-        tryPlayShowcase();
-      }
-    });
-    showcaseVideo.addEventListener("playing", () => setLoader("hidden"));
-    showcaseVideo.addEventListener("error", () => {
-      if (modalOpen) setLoader("error", "loaderError");
-    });
-
-    retryBtn.addEventListener("click", () => {
-      setLoader("loading", "loaderRetrying");
-      ensureVideoSource(true);
-      tryPlayShowcase();
-    });
-
-    document.querySelectorAll("[data-open-demo]").forEach((trigger) => {
-      trigger.addEventListener("click", openDemoModal);
-      // Warm up metadata quietly on hover so clicking starts even faster
-      trigger.addEventListener("mouseenter", () => {
-        if (!showcaseVideo.getAttribute("src") && showcaseVideo.dataset.src) {
-          showcaseVideo.preload = "metadata";
-          showcaseVideo.setAttribute("src", showcaseVideo.dataset.src);
-        }
-      }, { once: true });
-    });
-    closeBtn.addEventListener("click", closeDemoModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeDemoModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDemoModal();
-    });
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0b5542143a048a0aa8d724dd1b1152b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
