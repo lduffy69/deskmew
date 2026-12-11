@@ -2,7 +2,7 @@
   "version": "1.0.1",
   "build": 101,
   "downloadUrl": "https://github.com/lduffy69/deskmew/releases/download/v1.0.1/Mew-RongRong-1.0.1.dmg",
-  "releaseUrl": "https://deskmew.pet/",
+  "releaseUrl": "https://github.com/lduffy69/deskmew/releases/tag/v1.0.1",
   "notes": {
     "zh": "• 茸茸新增多种睡姿，入睡前会打哈欠。轻点会慢慢起身，直接拖动即可拎起。\n• 新增追虫、捡毛球、理毛和桌边探头等日常动作。\n• 安装包为 47.94 MB，支持 macOS 13 及以上的 Apple Silicon 和 Intel Mac。",
     "en": "• RongRong yawns before settling into several sleeping poses. Click to wake her gently, or drag to pick her up.\n• New activities include chasing a butterfly, picking up a yarn ball, grooming and peeking over the edge of the desktop.\n• The 47.94 MB installer supports Apple Silicon and Intel Macs running macOS 13 or later."
