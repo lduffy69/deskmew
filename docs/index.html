@@ -64,7 +64,7 @@
       <p class="subtitle" data-i18n="heroSubtitle">A little Somali cat who keeps quiet company on your Mac.</p>
 
       <div class="cta-row">
-        <a class="btn-primary" href="https://github.com/lduffy69/deskmew/releases/latest">
+        <a class="btn-primary" data-download-dmg href="https://github.com/lduffy69/deskmew/releases/download/v1.0.1/Mew-RongRong-1.0.1.dmg">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
@@ -224,8 +224,8 @@
       <h2 data-i18n="closingTitle">Make a little room on your desk</h2>
       <p data-i18n="closingSub">Free for macOS 13 and later · Apple Silicon &amp; Intel.</p>
       <div class="cta-row">
-        <a class="btn-primary" href="https://github.com/lduffy69/deskmew/releases/latest">
-          <span data-i18n="closingCta">Download RongRong 1.0.1 (.dmg)</span>
+        <a class="btn-primary" data-download-dmg href="https://github.com/lduffy69/deskmew/releases/download/v1.0.1/Mew-RongRong-1.0.1.dmg">
+          <span data-i18n="closingCta">Download RongRong (.dmg)</span>
         </a>
       </div>
       <p class="closing-meta">
@@ -239,6 +239,18 @@
   </main>
 
   <script>
+    // Both links already work while the current release manifest loads.
+    fetch("version.json")
+      .then(response => response.ok ? response.json() : null)
+      .then(release => {
+        if (!release?.downloadUrl?.startsWith("https://github.com/lduffy69/deskmew/releases/download/") ||
+            !release.downloadUrl.endsWith(".dmg")) return;
+        document.querySelectorAll("[data-download-dmg]").forEach(link => {
+          link.href = release.downloadUrl;
+        });
+      })
+      .catch(() => {}); // Keep the direct download embedded in the page.
+
     const I18N = {
       en: {
         htmlLang: "en",
@@ -280,7 +292,7 @@
         note3Desc: "Wiggle your cursor nearby to spark a playful sprint across the desk, or open the paw menu to release a butterfly anytime.",
         closingTitle: "Make a little room on your desk",
         closingSub: "Free for macOS 13 and later · Apple Silicon & Intel.",
-        closingCta: "Download RongRong 1.0.1 (.dmg)",
+        closingCta: "Download RongRong (.dmg)",
         releaseNotes: "Read v1.0.1 release notes",
         footer: "DeskMew · RongRong — A quiet little Somali cat for your Mac",
         loaderLoading: "Loading film…",
@@ -328,7 +340,7 @@
         note3Desc: "在身旁轻轻晃动光标，就能引她满桌奔跑；也可以从菜单栏猫爪随时放一只蝴蝶，或唤她回来。",
         closingTitle: "在桌角留出一点地方",
         closingSub: "免费 · 支持 macOS 13 及以上的 Apple Silicon 与 Intel Mac。",
-        closingCta: "下载 茸茸 1.0.1 (.dmg)",
+        closingCta: "下载 茸茸 (.dmg)",
         releaseNotes: "查看 v1.0.1 更新说明",
         footer: "DeskMew · 茸茸 — 安静陪在 Mac 桌面上的索马里小猫",
         loaderLoading: "正在加载短片…",
@@ -376,7 +388,7 @@
         note3Desc: "近くでカーソルを揺らせばデスクトップを駆け回り、メニューバーの肉球からいつでも蝶を放したり、呼び戻したりできます。",
         closingTitle: "デスクトップの片隅に、ちいさな居場所を",
         closingSub: "無料 · macOS 13 以降（Apple Silicon / Intel 対応）",
-        closingCta: "RongRong 1.0.1 をダウンロード (.dmg)",
+        closingCta: "RongRong をダウンロード (.dmg)",
         releaseNotes: "v1.0.1 リリースノートを見る",
         footer: "DeskMew · RongRong — Macのデスクトップで暮らすソマリ猫",
         loaderLoading: "読み込み中…",
