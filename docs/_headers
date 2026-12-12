@@ -1,8 +1,8 @@
 /
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /index.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
 
 /version.json
   Cache-Control: public, max-age=60, must-revalidate
