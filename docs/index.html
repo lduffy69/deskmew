@@ -410,14 +410,6 @@
     const chapterBtns = document.querySelectorAll(".chapter-btn");
     const heroWatchBtn = document.getElementById("heroWatchBtn");
 
-    function syncCaptions() {
-      if (!filmVideo || !filmVideo.textTracks) return;
-      for (let i = 0; i < filmVideo.textTracks.length; i++) {
-        const track = filmVideo.textTracks[i];
-        track.mode = track.language === currentLang ? "showing" : "disabled";
-      }
-    }
-
     function applyLang(lang, persist = false) {
       currentLang = I18N[lang] ? lang : "en";
       root.setAttribute("lang", t("htmlLang"));
@@ -441,7 +433,6 @@
       });
 
       if (filmLoaderText) filmLoaderText.textContent = t(loaderKey);
-      syncCaptions();
 
       if (persist) {
         try { localStorage.setItem("deskmew-lang", currentLang); } catch (_) {}
@@ -525,7 +516,6 @@
         setLoader("hidden");
       }
 
-      syncCaptions();
       filmVideo.muted = false;
       const p = filmVideo.play();
       if (p && typeof p.catch === "function") {
@@ -571,7 +561,6 @@
     });
 
     filmVideo.addEventListener("loadedmetadata", () => {
-      syncCaptions();
       if (pendingSeek !== null) {
         filmVideo.currentTime = pendingSeek;
         pendingSeek = null;
@@ -579,7 +568,7 @@
     });
     filmVideo.addEventListener("waiting", () => { if (filmStarted) setLoader("loading", "loaderBuffering"); });
     filmVideo.addEventListener("canplay", () => setLoader("hidden"));
-    filmVideo.addEventListener("playing", () => { setLoader("hidden"); syncCaptions(); });
+    filmVideo.addEventListener("playing", () => setLoader("hidden"));
     filmVideo.addEventListener("ended", () => {
       filmOverlay.classList.remove("hidden");
     });
