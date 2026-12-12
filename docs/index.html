@@ -473,8 +473,9 @@
       b.addEventListener("click", () => applyLang(b.dataset.langBtn, true));
     });
 
-    // Inline Cinema Player (zero bytes loaded until interaction)
+    // Inline Cinema Player (warm buffer on intent or post-load idle for near-instant play)
     let filmStarted = false;
+    let filmWarmed = false;
     let pendingSeek = null;
 
     function setLoader(state, key) {
@@ -486,19 +487,42 @@
       }
     }
 
+    function warmFilm(force = false) {
+      if (filmWarmed || !filmVideo.dataset.src) return;
+      const conn = navigator.connection;
+      if (!force && conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g")) {
+        return;
+      }
+      filmWarmed = true;
+      filmVideo.preload = "auto";
+      if (!filmVideo.getAttribute("src")) {
+        filmVideo.setAttribute("src", filmVideo.dataset.src);
+      }
+    }
+
     function startFilm(seekSeconds = null) {
       filmStarted = true;
       filmOverlay.classList.add("hidden");
       filmVideo.controls = true;
+      filmVideo.preload = "auto";
 
       if (!filmVideo.getAttribute("src")) {
-        setLoader("loading", "loaderLoading");
+        filmWarmed = true;
         pendingSeek = seekSeconds;
         filmVideo.setAttribute("src", filmVideo.dataset.src);
-        filmVideo.preload = "auto";
         filmVideo.load();
       } else if (seekSeconds !== null) {
-        filmVideo.currentTime = seekSeconds;
+        if (filmVideo.readyState >= 1) {
+          filmVideo.currentTime = seekSeconds;
+        } else {
+          pendingSeek = seekSeconds;
+        }
+      }
+
+      if (filmVideo.readyState < 3) {
+        setLoader("loading", "loaderLoading");
+      } else {
+        setLoader("hidden");
       }
 
       syncCaptions();
@@ -513,11 +537,15 @@
     }
 
     filmOverlay.addEventListener("click", () => startFilm(null));
-    filmOverlay.addEventListener("mouseenter", () => {
-      if (!filmVideo.getAttribute("src") && filmVideo.dataset.src) {
-        filmVideo.preload = "metadata";
-        filmVideo.setAttribute("src", filmVideo.dataset.src);
-      }
+    [filmOverlay, heroWatchBtn, ...chapterBtns].forEach((el) => {
+      el.addEventListener("mouseenter", () => warmFilm(true), { once: true });
+      el.addEventListener("pointerdown", () => warmFilm(true), { once: true });
+      el.addEventListener("focus", () => warmFilm(true), { once: true });
+    });
+
+    window.addEventListener("load", () => {
+      const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 900));
+      schedule(() => warmFilm(false), { timeout: 2200 });
     }, { once: true });
 
     heroWatchBtn.addEventListener("click", () => {
@@ -560,6 +588,7 @@
     });
     filmRetry.addEventListener("click", () => {
       setLoader("loading", "loaderLoading");
+      filmVideo.preload = "auto";
       filmVideo.setAttribute("src", filmVideo.dataset.src);
       filmVideo.load();
       filmVideo.play().catch(() => {});
