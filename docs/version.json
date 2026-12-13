@@ -2,7 +2,7 @@
   "version": "1.1.0",
   "build": 110,
   "downloadUrl": "https://github.com/lduffy69/deskmew/releases/download/v1.1.0/Mew-RongRong-1.1.0.dmg",
-  "releaseUrl": "https://github.com/lduffy69/deskmew/releases/tag/v1.1.0",
+  "releaseUrl": "https://deskmew.pet/changelog/#v1.1.0",
   "notes": {
     "zh": "• 茸茸坐着或侧卧时，单击看她歪头，双击看她挥爪。\n• 右键点茸茸就能选择动作。菜单栏新增语言选项，支持简繁中文、英语、日语和韩语。\n• 动画按需加载，减少内存占用。",
     "zh-Hant": "• 茸茸坐著或側躺時，按一下看她歪頭，按兩下看她揮爪。\n• 在茸茸身上按右鍵就能選擇動作。選單列新增語言選項，支援繁體中文、簡體中文、英文、日文和韓文。\n• 動畫依需要載入，減少記憶體用量。",

@@ -54,7 +54,7 @@
       </picture>
 
       <div>
-        <a class="version-pill" href="https://github.com/lduffy69/deskmew/releases/tag/v1.1.0" target="_blank" rel="noopener">
+        <a class="version-pill" href="changelog/" data-site-link>
           <span class="version-dot" aria-hidden="true"></span>
           <span data-i18n="versionPill">v1.1.0 · macOS 13+</span>
         </a>
@@ -229,7 +229,7 @@
         </a>
       </div>
       <p class="closing-meta">
-        <a href="https://github.com/lduffy69/deskmew/releases/tag/v1.1.0" target="_blank" rel="noopener" data-i18n="releaseNotes">Read v1.1.0 release notes</a>
+        <a href="changelog/" data-site-link data-i18n="releaseNotes">View release notes</a>
       </p>
     </section>
 
@@ -238,19 +238,8 @@
     </footer>
   </main>
 
+  <script src="site.js"></script>
   <script>
-    // Both links already work while the current release manifest loads.
-    fetch("version.json")
-      .then(response => response.ok ? response.json() : null)
-      .then(release => {
-        if (!release?.downloadUrl?.startsWith("https://github.com/lduffy69/deskmew/releases/download/") ||
-            !release.downloadUrl.endsWith(".dmg")) return;
-        document.querySelectorAll("[data-download-dmg]").forEach(link => {
-          link.href = release.downloadUrl;
-        });
-      })
-      .catch(() => {}); // Keep the direct download embedded in the page.
-
     const I18N = {
       en: {
         htmlLang: "en",
@@ -293,7 +282,7 @@
         closingTitle: "Make a little room on your desk",
         closingSub: "Free for macOS 13 and later · Apple Silicon & Intel.",
         closingCta: "Download RongRong (.dmg)",
-        releaseNotes: "Read v1.1.0 release notes",
+        releaseNotes: "View release notes",
         footer: "DeskMew · RongRong — A quiet little Somali cat for your Mac",
         loaderLoading: "Loading film…",
         loaderBuffering: "Buffering…",
@@ -341,7 +330,7 @@
         closingTitle: "在桌角留出一点地方",
         closingSub: "免费 · 支持 macOS 13 及以上的 Apple Silicon 与 Intel Mac。",
         closingCta: "下载 茸茸 (.dmg)",
-        releaseNotes: "查看 v1.1.0 更新说明",
+        releaseNotes: "查看更新日志",
         footer: "DeskMew · 茸茸 — 安静陪在 Mac 桌面上的索马里小猫",
         loaderLoading: "正在加载短片…",
         loaderBuffering: "正在缓冲…",
@@ -389,7 +378,7 @@
         closingTitle: "デスクトップの片隅に、ちいさな居場所を",
         closingSub: "無料 · macOS 13 以降（Apple Silicon / Intel 対応）",
         closingCta: "RongRong をダウンロード (.dmg)",
-        releaseNotes: "v1.1.0 リリースノートを見る",
+        releaseNotes: "更新履歴を見る",
         footer: "DeskMew · RongRong — Macのデスクトップで暮らすソマリ猫",
         loaderLoading: "読み込み中…",
         loaderBuffering: "バッファリング中…",
@@ -397,27 +386,6 @@
         loaderRetry: "再試行"
       }
     };
-
-    const root = document.documentElement;
-    const themeBtn = document.getElementById("themeToggle");
-    const sunIcon = document.getElementById("themeIconSun");
-    const moonIcon = document.getElementById("themeIconMoon");
-    const langButtons = document.querySelectorAll("[data-lang-btn]");
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-    let currentLang = "en";
-    let loaderKey = "loaderLoading";
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || "";
-    }
-
-    function applyTheme(dark) {
-      root.setAttribute("data-theme", dark ? "dark" : "light");
-      sunIcon.style.display = dark ? "block" : "none";
-      moonIcon.style.display = dark ? "none" : "block";
-    }
 
     const filmVideo = document.getElementById("filmVideo");
     const filmOverlay = document.getElementById("filmOverlay");
@@ -427,58 +395,9 @@
     const chapterBtns = document.querySelectorAll(".chapter-btn");
     const heroWatchBtn = document.getElementById("heroWatchBtn");
 
-    function applyLang(lang, persist = false) {
-      currentLang = I18N[lang] ? lang : "en";
-      root.setAttribute("lang", t("htmlLang"));
-      document.title = t("pageTitle");
-      if (metaDesc) metaDesc.setAttribute("content", t("pageDesc"));
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        el.textContent = t(el.dataset.i18n);
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        el.innerHTML = t(el.dataset.i18nHtml);
-      });
-      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-        el.setAttribute("aria-label", t(el.dataset.i18nAria));
-      });
-
-      langButtons.forEach((b) => {
-        const active = b.dataset.langBtn === currentLang;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-      });
-
-      if (filmLoaderText) filmLoaderText.textContent = t(loaderKey);
-
-      if (persist) {
-        try { localStorage.setItem("deskmew-lang", currentLang); } catch (_) {}
-      }
-    }
-
-    function detectInitialLang() {
-      const params = new URLSearchParams(window.location.search);
-      const q = (params.get("lang") || "").toLowerCase();
-      if (q === "zh" || q === "ja" || q === "en") return q;
-      try {
-        const saved = localStorage.getItem("deskmew-lang");
-        if (saved === "zh" || saved === "ja" || saved === "en") return saved;
-      } catch (_) {}
-      const nav = (navigator.language || "").toLowerCase();
-      if (nav.startsWith("ja")) return "ja";
-      if (nav.startsWith("zh")) return "zh";
-      return "en";
-    }
-
-    applyTheme(prefersDark.matches);
-    applyLang(detectInitialLang(), false);
-
-    themeBtn.addEventListener("click", () => {
-      applyTheme(root.getAttribute("data-theme") !== "dark");
-    });
-
-    langButtons.forEach((b) => {
-      b.addEventListener("click", () => applyLang(b.dataset.langBtn, true));
+    let loaderKey = "loaderLoading";
+    const t = setupDeskMew(I18N, (translate) => {
+      filmLoaderText.textContent = translate(loaderKey);
     });
 
     // Inline Cinema Player (warm buffer on intent or post-load idle for near-instant play)
