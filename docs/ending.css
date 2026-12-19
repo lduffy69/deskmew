@@ -1,0 +1,184 @@
+/* The closing shot owns its own lighting, without changing the play floor. */
+.home {
+  position:absolute;inset:0;z-index:29;height:100svh;overflow:hidden;overflow:clip;
+  background:var(--ground);color:#2f322f;opacity:0;
+  --box:min(31vw,49svh,520px);
+}
+.home .window-light,.home .shade{position:absolute;inset:0;pointer-events:none}
+.home .window-light{background:linear-gradient(180deg,#eff3f400 54%,#fffefa22 60%,#fffdf7ca 79%,#f7f6f0 100%),linear-gradient(126deg,#cad6d8 0%,#f2f1e9 19%,#fffef8 34%,#f9f7f0 60%,#d8e0e1 100%)}
+.home .shade{background:url(assets/ending/light.svg) center/cover;mask-image:linear-gradient(black 0%,#000d 51%,transparent 77%)}
+.home .invite{position:absolute;width:max-content;text-align:center;white-space:nowrap}
+.home .box-size{position:absolute;width:var(--box);visibility:hidden}
+.home .scene{position:absolute;left:0;top:0;width:var(--box);transform-origin:0 0;will-change:transform;container-type:inline-size}
+.home .scene *{position:absolute;display:block}
+.home .scene i,.home .scene svg{pointer-events:none}
+.home .scene>div{width:100%;top:0;left:0}
+.home .ground{height:56cqw;pointer-events:none;}
+.home .shadow{left:-21%;top:65%;width:175%;height:52%;background:radial-gradient(ellipse at 48% 50%,#66513a69 3%,#56453540 33%,#4a403116 56%,transparent 72%);filter:blur(2.8cqw);transform:rotate(-4deg)}
+.home .shade2{left:1%;width:148%;height:26%;top:73%;background:linear-gradient(115deg,#462917b0,#65563f47 78%,#6c584200 97%);transform:skewX(-38deg);filter:blur(2.2cqw)}
+.home .contact{top:94.6%;left:0;width:100%;height:5%;box-shadow:0 1cqw 2.6cqw #3524156e,0 .43cqw .7cqw #20110ca3;filter:blur(.33cqw)}
+.home .back,.home .box{height:56cqw;pointer-events:none}
+.home .back{transform-origin:top;transform:scaleY(1)}
+.home .lid,.home .inside,.home .cavity,.home .face,.home .side,.home .flap>i,.home .tape{background-image:url(assets/ending/paper.webp),var(--paint);background-blend-mode:soft-light,normal;background-size:352px 352px,100% 100%}
+.home .lid{left:15.9%;width:101%;bottom:119%;height:32%;clip-path:polygon(0 100%,4.86% 2%,5.15% .5%,98.7% 0,99% 1.3%,100% 100%);--paint:linear-gradient(177deg,#e1c5a1,#d2b18a 60%,#c5a17b 89%,#ad8761 98%,#775238)}
+.home .lid:before{content:"";position:absolute;inset:0;border-top:.32cqw solid #f5e0ba;border-right:.56cqw solid #9a734c;transform:skew(2deg);box-shadow:inset 0 .24cqw .15cqw #78533359}
+.home .cavity{left:0;bottom:99%;width:117.35%;height:23%;clip-path:polygon(0 100%,15% 0,100% 0,85% 100%);--paint:linear-gradient(178deg,#986e4c,#755133 37%,#4c311e 81%,#372117)}
+.home .inside{width:17.75%;height:23%;bottom:99%;left:0;--paint:linear-gradient(138deg,#c7a27a,#936f4e 50%,#795638);clip-path:polygon(0 100%,98% 0,100% 100%)}
+.home .side,.home .face{transform-origin:top;transform:scaleY(1)}
+.home .side{left:99.7%;height:100%;width:17.5%;--paint:linear-gradient(174deg,#4d341d 0,#886642 26%,#b59470 41%,#b59571 64%,#967653 98%);transform:skewY(-34deg);transform-origin:top left;box-shadow:inset .7cqw 0 .6cqw #452e1936,inset -.45cqw 0 .4cqw #74523550}
+.home .side i{top:32%;width:48%;left:24%;height:9%;border-radius:4cqw;background:linear-gradient(120deg,#28180e,#49301d);box-shadow:0 .31cqw .09cqw #e7c79b,inset .66cqw -.26cqw .14cqw #77532e,inset 0 .78cqw .7cqw #25100679}
+.home .face{inset:0;--paint:linear-gradient(116deg,#dfc097 -4%,#ebd2ad 24%,#dfbf96 67%,#d1ac81 104%);box-shadow:inset 0 -.44cqw .55cqw #74472140,inset .48cqw 0 .38cqw #fff1c84f,inset -.43cqw 0 .5cqw #58301954;border-radius:.32cqw .42cqw .48cqw .41cqw}
+.home .face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90.2deg,#fff4d622 0,transparent .42cqw,#854f251c 1.05cqw,transparent 1.39cqw);opacity:.18}
+.home .tape{bottom:0;left:43.35%;width:13%;height:20%;--paint:linear-gradient(94deg,#c5a174,#e8c99b 3%,#ecd3aa 9%,#e4c99f 16%,#edd4ad 22%,#e6c699 83%,#eed4ae 96%,#ab7f50);opacity:.66;clip-path:polygon(0 2%,7% 2.8%,11% 1%,14% 2%,21% 0,29% 1.8%,38% .5%,53% 2.7%,65% .8%,79% 1.4%,85% 3.6%,92% 2%,100% 3%,99% 100%,0 100%);box-shadow:inset 0 -.45cqw .48cqw #82624577}
+.home .ink{top:46%;left:50%;transform:translate(-50%,-50%);width:23cqw;height:auto;opacity:.82;pointer-events:none}
+/* The hinge runs from the front corner to the back corner. The thin
+   corrugated edges stay visible even when a wing is seen edge-on. */
+.home .flap{
+  width:0;height:0;top:0;left:0;
+  --dx:-.23183;--dy:.03882;--light:1;
+}
+.home .flap.right{left:100%;--dx:.22136;--dy:.07890}
+.home .flap>i{
+  width:24cqw;height:21cqw;transform-origin:0 0;
+  transform:matrix(calc(var(--dx) / .24),calc(var(--dy) / .24),.833333,-.586667,0,0);
+  --paint:linear-gradient(132deg,#b69470 0%,#d9b68c 10%,#ebcfa6 46%,#f2daba 89%,#dbc19e 100%);
+  box-shadow:inset 0 .37cqw .32cqw #603f2630,inset .45cqw 0 .45cqw #5c3a2038,inset -.36cqw 0 .2cqw #fcdeb5;
+  filter:brightness(var(--light))
+}
+.home .flap.left{z-index:2}
+.home .flap.left>i{--paint:linear-gradient(148deg,#c8a47e,#e8c99f 48%,#efd4ae 97%)}
+.home .flap:before,.home .flap:after{
+  content:"";position:absolute;height:.93cqw;transform-origin:0 0;opacity:.96;
+  background:repeating-linear-gradient(90deg,#68442c 0,#d3a777 .18cqw,#f0d4aa .4cqw,#865735 .84cqw);
+  border-block:.1cqw solid #a37a54;box-sizing:border-box
+}
+.home .flap:before{width:24cqw;transform:matrix(calc(var(--dx) / .24),calc(var(--dy) / .24),0,1,0,0);z-index:1}
+.home .flap:after{
+  width:17.5cqw;
+  transform:translate(calc(var(--dx) * 100cqw),calc(var(--dy) * 100cqw)) skewY(-35.15deg);
+  filter:brightness(.86)
+}
+.home .inside{bottom:100%;height:22%;clip-path:polygon(0 100%,98.6% 0,100% 100%)}
+.home .flap.left:after{filter:brightness(.94)}
+
+.home .ridge{width:99.95%;height:1.14cqw;top:-.5cqw;background:radial-gradient(ellipse 34% 73% at 50% 94%,#61341793 33%,#8459328a 65%,transparent 77%) 0 0/1.16cqw .6cqw repeat-x,#b99365;border-block:.17cqw solid #f6ddaf;box-shadow:0 .1cqw .08cqw #71452086,0 .38cqw .55cqw #6f4b2242}
+.home .strip canvas{width:100%;height:100%;pointer-events:none}
+.home .strip[hidden]{display:none}
+/* Scale the portrait, its mask and both contact shadows around the rim. */
+.home .play{transform-origin:51.5% 55cqw;transform:scale(.81);height:61.5cqw;top:-55cqw!important;pointer-events:none}
+.home .peek{width:55%;height:56.84cqw;bottom:0;left:24%;pointer-events:auto}
+.home .peek .strip{left:0;width:100%;pointer-events:none;aspect-ratio:418/432;bottom:0;filter:saturate(.87) contrast(.975)}
+/* Light from upper left. The rear flap and lining receive a soft
+   projection, while the front lip only sees the paws and a little spill. */
+.home .box-light{
+  left:0;bottom:100%;width:117.35%;height:51%;overflow:hidden;
+  clip-path:polygon(0 100%,14% 59%,17.85% 0,99.1% 0,100% 58%,85% 100%);
+  mix-blend-mode:multiply;pointer-events:none
+}
+.home .box-light canvas{width:100%;height:100%;filter:blur(3cqw);opacity:.38}
+.home .play{--left-paw:0;--right-paw:0;--chest:0}
+.home .rim-shadow{
+  left:0;right:0;top:54.35cqw;height:9.65cqw;pointer-events:none;
+  background:radial-gradient(ellipse 23% 90% at 54% 0,rgb(83 44 18 / calc(.22 * var(--chest))),transparent 98%)
+}
+.home .rim-shadow:before,.home .rim-shadow:after{
+  content:"";position:absolute;top:-.35cqw;width:19cqw;height:10cqw;
+  background:
+    radial-gradient(ellipse 45% 19% at 47% 11%,#331a0ac9,transparent 100%),
+    radial-gradient(ellipse 34% 29% at 47% 35%,#321b0de8 40%,#46220bbb 68%,transparent 100%),
+    radial-gradient(ellipse 48% 43% at 57% 42%,#47230776 15%,#522c0c37 54%,transparent);
+}
+.home .rim-shadow:before{left:25.3%;opacity:var(--left-paw)}
+.home .rim-shadow:after{left:57.3%;opacity:var(--right-paw)}
+.home .wool{top:44cqw!important;left:-26%!important;width:95%!important;height:23.75cqw;pointer-events:none;}
+.home .wool .strand{width:100%;height:100%;top:11%;left:0;background:url(assets/ending/wool-strand.webp) center/contain no-repeat;filter:drop-shadow(.17cqw .33cqw .24cqw #55201158)}
+.home .yarn{left:5.7%;top:0;height:80%;aspect-ratio:1;background:url(assets/ending/wool-plied.webp) center/contain no-repeat;pointer-events:auto;border-radius:50%}
+.home .invite{left:74%;top:52%;transform:translate(-50%,-50%)}
+.home .invite h2{font-size:clamp(32px,3.15vw,54px);line-height:1.55;white-space:nowrap;text-wrap:nowrap}
+.home .store-row{margin-top:13px;font-size:14px;line-height:1.5}
+.home .release{margin:0;font-size:12px;letter-spacing:.075em;margin-top:17px;color:#686960}
+.home .peek:focus-visible{outline-offset:-4px}
+@media (max-aspect-ratio: 1/1) {
+.home .invite{left:50%;top:72%}
+.home .invite h2{font-size:clamp(27px,7vw,40px)}
+.home .release{margin-top:13px;font-size:11px}
+.home .shade{background-size:auto 100%;background-position:12% center}
+}
+@media (max-height:530px) and (orientation:landscape){
+ .home{--box:min(27vw,50svh)}
+.home .invite h2{font-size:24px}
+.home .release{margin-top:6px}
+}
+.home .yarn:before{opacity:var(--rest,1);content:"";position:absolute;left:-5%;bottom:.4%;width:131%;height:21%;background:radial-gradient(ellipse at 43% 52%,#361309aa 0,#4f21124d 35%,transparent 63%);filter:blur(.35cqw);z-index:-1}
+.home .wool:before{content:"";position:absolute;left:4%;top:59%;width:33%;height:23%;background:radial-gradient(ellipse at 49% 50%,#47200b54 0,transparent 68%);transform:rotate(-6deg)}
+
+.home .lid:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#603e22aa 0,transparent 2%,#ebcb9655 3%,transparent 8%),radial-gradient(ellipse 47% 100% at 49% 100%,#79513242,transparent)}
+.home .side:after{content:"";position:absolute;inset:0;background:linear-gradient(211deg,#4426109c 1%,#42231042 16%,transparent 29%),linear-gradient(90deg,#34200b5c,transparent 6%,transparent 90%,#65472d3d)}
+.home .face:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6e482e30 0,transparent 4%,transparent 90%,#8f62391a 100%),linear-gradient(124deg,transparent 30%,#fff4d621 45%,#a9754106 60%,transparent 75%)}
+@media(max-aspect-ratio:1/1){.home{--box:min(55vw,32svh,385px)}.home .play{transform:scale(.85)}}
+
+@media (orientation:landscape) and (max-width:960px){
+ .home{--box:min(29vw,49svh)}
+.home .invite h2{font-size:clamp(20px,3.35vw,32px)}
+}
+@media (orientation:landscape) and (max-width:600px){
+ .home{--box:min(27vw,48svh)}
+.home .release{font-size:10px}
+}
+@media(max-aspect-ratio:1) and (max-height:640px){
+ .home{--box:min(55vw,29svh)}
+.home .invite h2{font-size:24px}
+}
+/* Reserve the compact header and footer even in a nearly square preview. */
+@media (orientation:portrait) and (max-height:450px){
+ .home{--box:min(55vw,22svh)}
+ .home .scene{translate:0 max(0px,98px - 25svh)}
+}
+.home .shade,.home .back,.home .box,.home .ground,.home .wool,.home .window-light,.home .play,.home .invite{will-change:transform,opacity}
+/* The foreground wall hides the entire inside, including below the box. */
+.home .passage{height:70cqw;pointer-events:none;clip-path:polygon(-220% -220%,100% -220%,100% 40%,0 40%,0 100%,-220% 100%)}
+.home .traveller,.home .tread,.home .grasp{pointer-events:none;visibility:hidden}
+.home .traveller{left:0;top:0;transform-origin:0 0;will-change:transform}
+.home .tread{left:-37%;top:52.4cqw;width:74%;height:7cqw;background:radial-gradient(ellipse at center,#59402254,transparent 69%);will-change:transform}
+.home .grasp{visibility:visible;opacity:0;left:0;top:-.52cqw;width:46%;height:35cqw;
+  background:radial-gradient(ellipse 43% 8% at 13% 0,#281208ce,transparent 98%),
+    radial-gradient(ellipse 90% 75% at 0 0,#431e0b73,#66432619 58%,transparent 99%)}
+
+.home .cavity:after{content:"";inset:0;position:absolute;background:linear-gradient(90deg,#3b2414 12%,#52351ea6 15.3%,transparent 26%,transparent 75%,#412716c4 99%),linear-gradient(180deg,#4b2d19a3,transparent 9%,transparent 68%,#2813065e)}
+.home .inside:after{content:"";inset:0;position:absolute;border-right:.38cqw solid #58371965;background:linear-gradient(165deg,#f9daa746,transparent 43%,#44291188)}
+
+/* Keep the invitation together in every locale without touching the flap. */
+@media (orientation:landscape){
+  .home:lang(ja) .invite h2{font-size:min(2.8vw,48px);letter-spacing:.05em}
+}
+@media (orientation:landscape) and (max-width:520px){
+  .home .invite{left:75%}
+  .home .invite h2{font-size:4vw}
+  .home:lang(ja) .invite h2{font-size:3.35vw}
+  .home .release{letter-spacing:0}
+}
+@media (orientation:portrait){
+  .home:lang(ja) .invite h2{font-size:min(7vw,35px);letter-spacing:.05em}
+}
+
+/* The header shortcut starts with the rear lid folded across the opening. */
+.home .unwrapping .lid{transform-origin:0 90.625%;will-change:transform}
+.home .unwrapping .flap>i{will-change:transform}
+.home .unwrapping .yarn{will-change:transform}
+/* The strands turn while the window light stays above the box. */
+.home .yarn:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  mask:url(assets/ending/wool-plied.webp) center/contain no-repeat;
+  background:linear-gradient(calc(148deg + var(--counter,0rad)),#ffce9870 4%,#ffb78024 30%,transparent 49%,#44140835 69%,#2e0d038c 98%)
+}
+
+.home .unwrapping .wool:before{
+  transform:translateX(var(--roll-x)) scale(var(--spread));opacity:var(--contact)
+}
+.home .unwrapping .wool:after{
+  content:"";position:absolute;left:5%;top:63%;width:22%;height:19%;pointer-events:none;
+  background:radial-gradient(ellipse,#401e0cb5,transparent 70%);
+  transform:translate(var(--roll-x),var(--surface-y));opacity:var(--on-lid);
+  z-index:-1
+}
+.home .unwrapping .wool .strand{mask-image:linear-gradient(to right,black calc(var(--loose) - 6%),transparent var(--loose));opacity:var(--thread)}

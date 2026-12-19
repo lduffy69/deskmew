@@ -1,0 +1,73 @@
+.music-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  touch-action: manipulation;
+}
+.music-toggle[hidden], .music-toggle .music-wave { display: none; }
+.music-toggle svg { width: 17px; height: 17px; }
+.music-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.music-toggle[data-state="playing"] .music-note,
+.music-toggle[data-state="paused"] .music-note,
+.music-toggle[data-state="loading"] .music-note { display: none; }
+.music-toggle[aria-pressed="true"] .music-wave { display: block; }
+.music-toggle[data-state="playing"] .music-wave path {
+  transform-origin: center;
+  animation: music-breathe 1.5s ease-in-out infinite alternate;
+}
+.music-toggle .music-wave path:nth-child(2) { animation-delay: -.7s; }
+.music-toggle .music-wave path:nth-child(3) { animation-delay: -1.2s; }
+.music-toggle .music-wave path:nth-child(4) { animation-delay: -.35s; }
+.music-toggle .music-wave path:nth-child(5) { animation-delay: -.95s; }
+.music-toggle[data-state="paused"] .music-wave { opacity: .65; transform: scaleY(.45); }
+.music-toggle[data-state="loading"] .music-wave { animation: music-breathe .7s ease-in-out infinite alternate; }
+@keyframes music-breathe { from { transform: scaleY(.42); } to { transform: scaleY(1); } }
+
+.music-toggle::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 12px/1.5 system-ui, sans-serif;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: var(--surface, #faf9f6);
+  box-shadow: 0 3px 12px #201b1314;
+  padding: 5px 10px;
+  border-radius: 6px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.music-toggle:focus-visible::after, .music-toggle[data-state="error"]::after { visibility: visible; opacity: 1; }
+@media (hover: hover) {
+  .music-toggle:hover::after { visibility: visible; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle .music-wave, .music-toggle .music-wave path { animation: none !important; }
+  .music-toggle::after { transition: none; }
+}
+
+.header-right .music-toggle { margin-inline: -8px; }
+.header-right .music-toggle svg { width: 18px; height: 18px; }
+@media (max-width: 540px) {
+  .site-header .header-right { gap: max(12px, 3vw); }
+}
+@media (max-width: 400px) {
+  :root[lang="ja"] .lang-trigger #lang-code { display: none; }
+  .header-left, .site-nav { gap: 2.1vw; }
+}
+/* Allow for the two longer Japanese chapter names and the Get link. */
+@media (max-width: 369px) {
+  :root[lang="ja"] .site-header { padding-inline: 2.75vw; }
+  :root[lang="ja"] .header-right { gap: 9px; }
+  :root[lang="ja"] .brand { font-size: 12px; letter-spacing: .08em; }
+  :root[lang="ja"] :is(.site-nav, .header-cta) { font-size: 10.5px; letter-spacing: 0; }
+}

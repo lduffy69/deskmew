@@ -1,0 +1,113 @@
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("assets/fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2014, U+2018-201D, U+2026;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F;
+}
+
+/* Local subsets of the five editions. See assets/fonts/OFL.txt and tools/build_font_subsets.py. */
+@font-face {
+  font-family: "DeskMew Serif SC";
+  src: url("assets/fonts/noto-serif-sc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Sans SC";
+  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Serif TC";
+  src: url("assets/fonts/noto-serif-tc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Sans TC";
+  src: url("assets/fonts/noto-sans-tc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Serif JP";
+  src: url("assets/fonts/noto-serif-jp.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Sans JP";
+  src: url("assets/fonts/noto-sans-jp.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Serif KR";
+  src: url("assets/fonts/noto-serif-kr.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "DeskMew Sans KR";
+  src: url("assets/fonts/noto-sans-kr.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-D7AF, U+FF00-FFEF;
+}
+
+/* Keep native Apple faces first, followed by the regional subset.
+   System fonts also cover characters added after the last subset build. */
+:root, [lang="zh-CN"], [lang="zh-Hans"] {
+  --font-serif: "Newsreader", "Songti SC", "STSong", "DeskMew Serif SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "DeskMew Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+[lang="zh-TW"], [lang="zh-Hant"] {
+  --font-serif: "Newsreader", "Songti TC", "LiSong Pro", "DeskMew Serif TC", "Noto Serif CJK TC", "Noto Serif TC", PMingLiU, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang TC", "PingFang HK", "DeskMew Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+}
+
+[lang="ja"] {
+  --font-serif: "Newsreader", "Hiragino Mincho ProN", "DeskMew Serif JP", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "MS Mincho", serif;
+  --font-sans: "Plus Jakarta Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "DeskMew Sans JP", "Yu Gothic", Meiryo, "Noto Sans CJK JP", sans-serif;
+}
+
+[lang="ko"] {
+  --font-serif: "Newsreader", AppleMyungjo, "DeskMew Serif KR", "Nanum Myeongjo", "Noto Serif CJK KR", "Noto Serif KR", Batang, serif;
+  --font-sans: "Plus Jakarta Sans", "Apple SD Gothic Neo", "DeskMew Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Nanum Gothic", sans-serif;
+}
+
+[lang="en"] {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[lang="ko"] body { word-break: keep-all; }
+:root[lang="ja"] body { line-break: strict; }
+.lang-menu button[lang] { font-family: var(--font-sans); }
