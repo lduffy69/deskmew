@@ -9,14 +9,11 @@ function setupDeskMew(I18N, onLanguageChange) {
       const version = release?.version;
       if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version)) return;
       const path = 'v' + version + '/DeskMew-' + version + '.dmg';
-      const primary = 'https://download.deskmew.pet/' + path;
-      const backup = 'https://github.com/lduffy69/deskmew/releases/download/' + path;
-      if (release.downloadUrl !== primary || release.fallbackDownloadUrl !== backup) return;
+      // The legacy website links to GitHub even when the app uses the branded URL.
+      const github = 'https://github.com/lduffy69/deskmew/releases/download/' + path;
+      if (release.fallbackDownloadUrl !== github && release.downloadUrl !== github) return;
       document.querySelectorAll("[data-download-dmg]").forEach(link => {
-        link.href = primary;
-      });
-      document.querySelectorAll("[data-download-backup]").forEach(link => {
-        link.href = backup;
+        link.href = github;
       });
     })
     .catch(() => {}); // Keep the direct download embedded in the page.
