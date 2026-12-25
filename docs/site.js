@@ -1,23 +1,5 @@
-// Both pages share preferences and the same download manifest.
-const scriptURL = document.currentScript.src;
-
+// The legacy pages pin RongRong 1.1.0 in HTML. version.json is for app updates.
 function setupDeskMew(I18N, onLanguageChange) {
-  // Keep the static download link usable if the manifest is offline.
-  fetch(new URL("version.json", scriptURL))
-    .then(response => response.ok ? response.json() : null)
-    .then(release => {
-      const version = release?.version;
-      if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version)) return;
-      const path = 'v' + version + '/DeskMew-' + version + '.dmg';
-      // The legacy website links to GitHub even when the app uses the branded URL.
-      const github = 'https://github.com/lduffy69/deskmew/releases/download/' + path;
-      if (release.fallbackDownloadUrl !== github && release.downloadUrl !== github) return;
-      document.querySelectorAll("[data-download-dmg]").forEach(link => {
-        link.href = github;
-      });
-    })
-    .catch(() => {}); // Keep the direct download embedded in the page.
-
   const root = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
   const sunIcon = document.getElementById("themeIconSun");

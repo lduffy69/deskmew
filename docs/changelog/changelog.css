@@ -24,7 +24,11 @@ article {
   padding-bottom: 54px;
   scroll-margin-top: 32px;
 }
-article:first-of-type { scroll-margin-top: 300px; }
+/* Only the app's releaseUrl targets the newer notes. Keep the website on 1.1.0. */
+.app-update:not(:target),
+.app-update:target + article .latest,
+.app-update:target + article .download { display: none; }
+.app-update:target, .app-update:not(:target) + article { scroll-margin-top: 300px; }
 article:not(:last-of-type)::before {
   content: "";
   position: absolute;
@@ -45,7 +49,7 @@ article::after {
   border: 2px solid var(--faint);
   box-shadow: 0 0 0 5px var(--bg);
 }
-article:first-of-type::after, article:target::after {
+.app-update:not(:target) + article::after, article:target::after {
   background: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 0 0 5px var(--accent-soft);
