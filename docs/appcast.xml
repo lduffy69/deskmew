@@ -11,10 +11,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <sparkle:version>147</sparkle:version>
             <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/lduffy69/deskmew/releases/download/v1.2.0/DeskMew-1.2.0.dmg" length="51133686" type="application/octet-stream" sparkle:edSignature="iG9/+Qh3FWhUdAA+bb5j0zAO/KvvEGjCllPr3wfXxyE5KeUJLmywo+LrnoPLc3Gg7OSXs6DKI7q5dEP42WM+Bg=="></enclosure>
+            <enclosure url="https://download.deskmew.pet/v1.2.0/DeskMew-1.2.0.dmg" length="51133686" type="application/octet-stream" sparkle:edSignature="iG9/+Qh3FWhUdAA+bb5j0zAO/KvvEGjCllPr3wfXxyE5KeUJLmywo+LrnoPLc3Gg7OSXs6DKI7q5dEP42WM+Bg=="></enclosure>
         <description xml:lang="en">&lt;ul&gt;&lt;li&gt;The app is now called DeskMew. RongRong is your first companion.&lt;/li&gt;&lt;li&gt;Meet RongRong in a new guide, available anytime in Preferences.&lt;/li&gt;&lt;li&gt;Open at login, hide in full screen and save power on low battery.&lt;/li&gt;&lt;li&gt;Check for and install updates in the app.&lt;/li&gt;&lt;li&gt;Preview the full edition in Discover More.&lt;/li&gt;&lt;/ul&gt;</description><description xml:lang="zh-Hans">&lt;ul&gt;&lt;li&gt;应用现已更名为 DeskMew，茸茸是你的第一位伙伴。&lt;/li&gt;&lt;li&gt;新增互动指南，可在偏好设置中随时查看。&lt;/li&gt;&lt;li&gt;支持登录时启动、全屏免打扰和低电量节能。&lt;/li&gt;&lt;li&gt;可在应用内检查并安装更新。&lt;/li&gt;&lt;li&gt;在「发现更多陪伴」中预览完整版动作。&lt;/li&gt;&lt;/ul&gt;</description><description xml:lang="zh-Hant">&lt;ul&gt;&lt;li&gt;App 現已更名為 DeskMew，茸茸是你的第一位夥伴。&lt;/li&gt;&lt;li&gt;新增互動指南，可在偏好設定中隨時查看。&lt;/li&gt;&lt;li&gt;支援登入時啟動、全螢幕勿擾和低電量節能。&lt;/li&gt;&lt;li&gt;可在 App 內檢查並安裝更新。&lt;/li&gt;&lt;li&gt;在「發現更多陪伴」中預覽完整版動作。&lt;/li&gt;&lt;/ul&gt;</description><description xml:lang="ja">&lt;ul&gt;&lt;li&gt;アプリ名が DeskMew に変わりました。最初の仲間はロンロンです。&lt;/li&gt;&lt;li&gt;遊び方を環境設定からいつでも確認できます。&lt;/li&gt;&lt;li&gt;ログイン時の起動、フルスクリーン時の非表示、バッテリー残量低下時の省電力に対応しました。&lt;/li&gt;&lt;li&gt;アプリ内でアップデートを確認してインストールできます。&lt;/li&gt;&lt;li&gt;完全版のしぐさをプレビューできます。&lt;/li&gt;&lt;/ul&gt;</description><description xml:lang="ko">&lt;ul&gt;&lt;li&gt;앱 이름이 DeskMew로 바뀌었어요. 첫 번째 친구는 룽룽이에요.&lt;/li&gt;&lt;li&gt;환경설정에서 언제든지 상호작용 안내를 볼 수 있어요.&lt;/li&gt;&lt;li&gt;로그인 시 실행, 전체 화면에서 숨기기, 배터리 부족 시 절전 기능을 지원해요.&lt;/li&gt;&lt;li&gt;앱에서 업데이트를 확인하고 설치할 수 있어요.&lt;/li&gt;&lt;li&gt;정식 버전의 동작을 미리 볼 수 있어요.&lt;/li&gt;&lt;/ul&gt;</description></item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: feUIiUIe3rbW1EfQuiOLMjDD+SnwB0k/ayWyFZVhxT0HbRAjr/J7n4X+69EQXGhQl7wgfoq+FFPD4urgPY7ADA==
-length: 3649
+edSignature: M4yxxVfCBE+c83FohkWn7YLsIb+tsdTGDX7TKDGoT3FGb0zU2zA2MfcLy7UNIeADpvSBA7kZCq1aIDG3mcIkDg==
+length: 3624
 -->

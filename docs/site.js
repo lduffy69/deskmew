@@ -6,10 +6,17 @@ function setupDeskMew(I18N, onLanguageChange) {
   fetch(new URL("version.json", scriptURL))
     .then(response => response.ok ? response.json() : null)
     .then(release => {
-      if (!release?.downloadUrl?.startsWith("https://github.com/lduffy69/deskmew/releases/download/") ||
-          !release.downloadUrl.endsWith(".dmg")) return;
+      const version = release?.version;
+      if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version)) return;
+      const path = 'v' + version + '/DeskMew-' + version + '.dmg';
+      const primary = 'https://download.deskmew.pet/' + path;
+      const backup = 'https://github.com/lduffy69/deskmew/releases/download/' + path;
+      if (release.downloadUrl !== primary || release.fallbackDownloadUrl !== backup) return;
       document.querySelectorAll("[data-download-dmg]").forEach(link => {
-        link.href = release.downloadUrl;
+        link.href = primary;
+      });
+      document.querySelectorAll("[data-download-backup]").forEach(link => {
+        link.href = backup;
       });
     })
     .catch(() => {}); // Keep the direct download embedded in the page.

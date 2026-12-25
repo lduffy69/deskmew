@@ -1,7 +1,8 @@
 {
   "version": "1.2.0",
   "build": 147,
-  "downloadUrl": "https://github.com/lduffy69/deskmew/releases/download/v1.2.0/DeskMew-1.2.0.dmg",
+  "downloadUrl": "https://download.deskmew.pet/v1.2.0/DeskMew-1.2.0.dmg",
+  "fallbackDownloadUrl": "https://github.com/lduffy69/deskmew/releases/download/v1.2.0/DeskMew-1.2.0.dmg",
   "releaseUrl": "https://deskmew.pet/changelog/#v1.2.0",
   "store": {
     "enabled": false,

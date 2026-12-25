@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://deskmew.pet"><strong>Live Showcase Page (deskmew.pet)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/lduffy69/deskmew/releases/latest"><strong>Download for macOS (.dmg)</strong></a>
+  <a href="https://download.deskmew.pet/v1.2.0/DeskMew-1.2.0.dmg"><strong>Download for macOS (.dmg)</strong></a>
 </p>
 
 ---
@@ -53,6 +53,6 @@ She floats gently above your windows without getting in your way — transparent
 
 ## Installation
 
-1. Download the latest `.dmg` from **[Releases](https://github.com/lduffy69/deskmew/releases/latest)** (requires **macOS 13+**).
-2. Open the `.dmg` and drag the app into **Applications**.
-3. If macOS displays an unidentified-developer notice on first launch, open **System Settings → Privacy & Security** and click **Open Anyway** once.
+1. Download **[DeskMew for macOS](https://download.deskmew.pet/v1.2.0/DeskMew-1.2.0.dmg)** (requires **macOS 13+**). A [GitHub mirror](https://github.com/lduffy69/deskmew/releases/download/v1.2.0/DeskMew-1.2.0.dmg) is also available.
+2. Quit RongRong or DeskMew, open the `.dmg` and drag **DeskMew** into **Applications**.
+3. Open **DeskMew** from **Applications**. After verifying that it works, you can remove an older **RongRong.app**.
