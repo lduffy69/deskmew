@@ -1,0 +1,2 @@
+# Sparkle verifies the exact bytes emitted by generate_appcast.
+docs/appcast.xml -text
