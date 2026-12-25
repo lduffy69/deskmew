@@ -1,13 +1,17 @@
 {
-  "version": "1.1.0",
-  "build": 110,
-  "downloadUrl": "https://github.com/lduffy69/deskmew/releases/download/v1.1.0/Mew-RongRong-1.1.0.dmg",
-  "releaseUrl": "https://deskmew.pet/changelog/#v1.1.0",
+  "version": "1.2.0",
+  "build": 147,
+  "downloadUrl": "https://github.com/lduffy69/deskmew/releases/download/v1.2.0/DeskMew-1.2.0.dmg",
+  "releaseUrl": "https://deskmew.pet/changelog/#v1.2.0",
+  "store": {
+    "enabled": false,
+    "appId": ""
+  },
   "notes": {
-    "zh": "• 茸茸坐着或侧卧时，单击看她歪头，双击看她挥爪。\n• 右键点茸茸就能选择动作。菜单栏新增语言选项，支持简繁中文、英语、日语和韩语。\n• 动画按需加载，减少内存占用。",
-    "zh-Hant": "• 茸茸坐著或側躺時，按一下看她歪頭，按兩下看她揮爪。\n• 在茸茸身上按右鍵就能選擇動作。選單列新增語言選項，支援繁體中文、簡體中文、英文、日文和韓文。\n• 動畫依需要載入，減少記憶體用量。",
-    "en": "• Click RongRong while she’s sitting or lying on her side for a head tilt. Double-click for a wave.\n• Right-click to choose an activity. Switch between five languages in the menu bar.\n• Animations now load on demand to reduce memory use.",
-    "ja": "• ロンロンが座っているときや横になっているときに、クリックすると首をかしげ、ダブルクリックすると前足を振ります。\n• 右クリックでしぐさを選べます。メニューバーから5つの言語に切り替えられます。\n• 必要なときにアニメーションを読み込み、メモリ使用量を抑えます。",
-    "ko": "• 룽룽이 앉아 있거나 옆으로 누워 있을 때 한 번 클릭하면 고개를 갸웃하고 두 번 클릭하면 앞발을 흔들어요.\n• 오른쪽 클릭으로 동작을 고를 수 있어요. 메뉴 막대에서 다섯 가지 언어 중 하나를 선택하세요.\n• 필요할 때만 애니메이션을 불러와 메모리 사용량을 줄였어요."
+    "zh": "升级前请先从菜单栏退出茸茸，再将 DeskMew 拖入「应用程序」。确认新版运行正常后，可移除旧的 RongRong.app。\n\n• 应用现已更名为 DeskMew，茸茸是你的第一位伙伴。\n• 新增互动指南，可在偏好设置中随时查看。\n• 支持登录时启动、全屏免打扰和低电量节能。\n• 可在应用内检查并安装更新。\n• 在「发现更多陪伴」中预览完整版动作。",
+    "zh-Hant": "升級前請先從選單列結束茸茸，再將 DeskMew 拖入「應用程式」。確認新版運作正常後，即可移除舊的 RongRong.app。\n\n• App 現已更名為 DeskMew，茸茸是你的第一位夥伴。\n• 新增互動指南，可在偏好設定中隨時查看。\n• 支援登入時啟動、全螢幕勿擾和低電量節能。\n• 可在 App 內檢查並安裝更新。\n• 在「發現更多陪伴」中預覽完整版動作。",
+    "en": "Quit RongRong from the menu bar, then drag DeskMew into Applications. Once DeskMew runs correctly, you can remove the old RongRong.app.\n\n• The app is now called DeskMew. RongRong is your first companion.\n• Meet RongRong in a new guide, available anytime in Preferences.\n• Open at login, hide in full screen and save power on low battery.\n• Check for and install updates in the app.\n• Preview the full edition in Discover More.",
+    "ja": "メニューバーからロンロンを終了し、DeskMew を「アプリケーション」にドラッグしてください。正常に起動することを確認したら、旧版の RongRong.app を削除できます。\n\n• アプリ名が DeskMew に変わりました。最初の仲間はロンロンです。\n• 遊び方を環境設定からいつでも確認できます。\n• ログイン時の起動、フルスクリーン時の非表示、バッテリー残量低下時の省電力に対応しました。\n• アプリ内でアップデートを確認してインストールできます。\n• 完全版のしぐさをプレビューできます。",
+    "ko": "메뉴 막대에서 룽룽을 종료한 다음 DeskMew를 응용 프로그램 폴더로 드래그하세요. 새 버전이 정상적으로 실행되면 기존 RongRong.app을 삭제해도 됩니다.\n\n• 앱 이름이 DeskMew로 바뀌었어요. 첫 번째 친구는 룽룽이에요.\n• 환경설정에서 언제든지 상호작용 안내를 볼 수 있어요.\n• 로그인 시 실행, 전체 화면에서 숨기기, 배터리 부족 시 절전 기능을 지원해요.\n• 앱에서 업데이트를 확인하고 설치할 수 있어요.\n• 정식 버전의 동작을 미리 볼 수 있어요."
   }
 }

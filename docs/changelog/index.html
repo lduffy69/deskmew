@@ -49,9 +49,35 @@
       <img src="../changelog/wave.png" width="416" height="208" alt="" />
     </header>
 
+    <article id="v1.2.0">
+      <div class="version">
+        <h2><a href="#v1.2.0">v1.2.0</a> <span class="latest" data-i18n="latest">Latest</span></h2>
+        <time datetime="2026-12-26" data-i18n="date120">December 26, 2026</time>
+      </div>
+      <div class="changes">
+        <h3 data-i18n="title120">The app is now called DeskMew. RongRong is your first companion.</h3>
+        <p data-i18n="upgrade120">Quit RongRong from the menu bar, then drag DeskMew into Applications. Once DeskMew runs correctly, you can remove the old RongRong.app.</p>
+        <ul>
+          <li data-i18n="change1200">Meet RongRong in a new guide, available anytime in Preferences.</li>
+          <li data-i18n="change1201">Open at login, hide in full screen and save power on low battery.</li>
+          <li data-i18n="change1202">Check for and install updates in the app.</li>
+          <li data-i18n="change1203">Preview the full edition in Discover More.</li>
+        </ul>
+        <div class="download">
+          <a class="btn-primary" data-download-dmg href="https://github.com/lduffy69/deskmew/releases/download/v1.2.0/DeskMew-1.2.0.dmg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/>
+            </svg>
+            <span data-i18n="download">Download for Mac</span>
+          </a>
+          <span>macOS 13+ · 51.13 MB</span>
+        </div>
+      </div>
+    </article>
+
     <article id="v1.1.0">
       <div class="version">
-        <h2><a href="#v1.1.0">v1.1.0</a> <span class="latest" data-i18n="latest">Latest</span></h2>
+        <h2><a href="#v1.1.0">v1.1.0</a></h2>
         <time datetime="2026-12-13" data-i18n="date110">December 13, 2026</time>
       </div>
       <div class="changes">
@@ -62,15 +88,6 @@
           <li data-i18n="language">Switch between English, Simplified Chinese, Traditional Chinese, Japanese and Korean in the menu bar. RongRong remembers your choice.</li>
           <li data-i18n="memory">Animations load as needed. Blinking and breathing reuse parts of each frame to save memory.</li>
         </ul>
-        <div class="download">
-          <a class="btn-primary" data-download-dmg href="https://github.com/lduffy69/deskmew/releases/download/v1.1.0/Mew-RongRong-1.1.0.dmg">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/>
-            </svg>
-            <span data-i18n="download">Download for Mac</span>
-          </a>
-          <span>macOS 13+ · 48.01 MB</span>
-        </div>
       </div>
     </article>
 
@@ -112,6 +129,13 @@
     setupDeskMew({
       en,
       zh: {
+        date120: "2026 年 12 月 26 日",
+        title120: "应用现已更名为 DeskMew，茸茸是你的第一位伙伴。",
+        upgrade120: "升级前请先从菜单栏退出茸茸，再将 DeskMew 拖入「应用程序」。确认新版运行正常后，可移除旧的 RongRong.app。",
+        change1200: "新增互动指南，可在偏好设置中随时查看。",
+        change1201: "支持登录时启动、全屏免打扰和低电量节能。",
+        change1202: "可在应用内检查并安装更新。",
+        change1203: "在「发现更多陪伴」中预览完整版动作。",
         htmlLang: "zh-CN", pageTitle: "更新日志 · 茸茸", pageDesc: "看看茸茸最近学会了什么，下载最新的 Mac 版茸茸。",
         brand: "茸茸", langAria: "切换语言", themeAria: "切换浅色或深色外观",
         heading: "更新日志", latest: "最新版", download: "下载 Mac 版", home: "返回茸茸首页",
@@ -131,6 +155,13 @@
         chase: "在她身边晃晃光标，她就会追过来。拖动她换个地方，还能看到四只小爪子在空中扑腾。"
       },
       ja: {
+        date120: "2026年12月26日",
+        title120: "アプリ名が DeskMew に変わりました。最初の仲間はロンロンです。",
+        upgrade120: "メニューバーからロンロンを終了し、DeskMew を「アプリケーション」にドラッグしてください。正常に起動することを確認したら、旧版の RongRong.app を削除できます。",
+        change1200: "遊び方を環境設定からいつでも確認できます。",
+        change1201: "ログイン時の起動、フルスクリーン時の非表示、バッテリー残量低下時の省電力に対応しました。",
+        change1202: "アプリ内でアップデートを確認してインストールできます。",
+        change1203: "完全版のしぐさをプレビューできます。",
         htmlLang: "ja", pageTitle: "更新履歴 · ロンロン", pageDesc: "Mac 版ロンロンの新機能とこれまでの更新内容。最新版もこちらからダウンロードできます。",
         brand: "ロンロン", langAria: "言語を切り替え", themeAria: "テーマを切り替え",
         heading: "更新履歴", latest: "最新版", download: "Mac 版をダウンロード", home: "ホームに戻る",
